@@ -76,7 +76,7 @@ input:focus,select:focus{outline:0;border-color:var(--v1)}
 const SB=supabase.createClient('https://blszdbjpxgtloblxlusr.supabase.co','sb_publishable_0Tns_mDN2N1iQmw_sEzFXw_SRMy1uXK');
 const P={sessao:null,mestre:null,aba:'resumo',msg:'',erro:false,carregando:false,email:'',
  resumo:null,contas:null,conect:null,audit:null,pagtos:null,ident:null,
- auditDias:30,busca:'',aal:null,mfa:null,usuarios:null,hist:null,filtroU:'todos',promo:null,cobranca:null,fiscal:null};
+ auditDias:30,busca:'',aal:null,mfa:null,usuarios:null,hist:null,filtroU:'todos',cobranca:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>Number(v||0);
@@ -141,11 +141,11 @@ let ociosoT=null;
 function marcarUso(){clearTimeout(ociosoT);if(P.sessao)ociosoT=setTimeout(()=>{toast('Sessão encerrada por inatividade.');sair()},20*60000)}
 ['click','keydown','mousemove','touchstart'].forEach(e=>document.addEventListener(e,marcarUso,{passive:true}));
 async function sair(){try{await SB.auth.signOut()}catch(e){}P.sessao=null;P.mestre=null;P.aal=null;P.mfa=null;
- P.resumo=P.contas=P.conect=P.audit=P.pagtos=P.ident=P.usuarios=P.hist=P.cobranca=P.fiscal=null;render()}
+ P.resumo=P.contas=P.conect=P.audit=P.pagtos=P.ident=P.usuarios=P.hist=P.cobranca=null;render()}
 
 /* ---------- carregamento por aba ---------- */
 async function carregar(aba,forcar){P.aba=aba;
- const ja={resumo:P.resumo,usuarios:P.usuarios,contas:P.contas,conectados:P.conect,auditoria:P.audit,pagamentos:P.pagtos,identidades:P.ident,promocao:P.promo,cobranca:P.cobranca,fiscal:P.fiscal}[aba];
+ const ja={resumo:P.resumo,usuarios:P.usuarios,contas:P.contas,conectados:P.conect,auditoria:P.audit,pagamentos:P.pagtos,identidades:P.ident,cobranca:P.cobranca}[aba];
  if(ja!==null&&ja!==undefined&&!forcar){render();return}
  P.carregando=true;render();
  try{
@@ -159,9 +159,7 @@ async function carregar(aba,forcar){P.aba=aba;
   if(aba==='conectados'){const c=await SB.rpc('bs_conectados');P.conect=c.error?{erro:erroSql(c.error)}:(c.data||[])}
   if(aba==='auditoria'){const d=await SB.rpc('bs_auditoria',{p_escritorio:null,p_dias:P.auditDias,p_limite:300});P.audit=d.error?{erro:erroSql(d.error)}:(d.data||[])}
   if(aba==='pagamentos'){const e=await SB.rpc('bs_pagamentos_pendentes');P.pagtos=e.error?{erro:erroSql(e.error)}:(e.data||[])}
-  if(aba==='promocao'){const g=await SB.rpc('bs_promocao_painel');P.promo=g.error?{erro:erroSql(g.error)}:(g.data||[])}
   if(aba==='cobranca'){const c=await SB.rpc('bs_pagamento_situacao');P.cobranca=c.error?{erro:erroSql(c.error)}:(c.data||{})}
-  if(aba==='fiscal'){const f=await SB.rpc('bs_fiscal_situacao');P.fiscal=f.error?{erro:erroSql(f.error)}:(f.data||{})}
   if(aba==='identidades'){const f=await SB.from('bs_identidades').select('*').order('criado_em',{ascending:false}).limit(300);
    P.ident=f.error?{erro:erroSql(f.error)}:(f.data||[])}
  }catch(e){toast(erroSql(e))}
@@ -242,8 +240,7 @@ function cabecalho(){const e=(P.sessao&&P.sessao.user&&P.sessao.user.email)||'';
  </div></header>`}
 function abas(){const L=[['resumo','Resumo'],['usuarios','Usuários',Array.isArray(P.usuarios)&&P.usuarios.length],['contas','Contas',P.contas&&P.contas.length],['conectados','Conectados',P.conect&&P.conect.filter(x=>x.online).length],
   ['auditoria','Auditoria'],['pagamentos','Pagamentos',P.pagtos&&P.pagtos.length],['identidades','Documentos',P.ident&&P.ident.length],
-  ['promocao','Black Friday',Array.isArray(P.promo)&&P.promo.length],
-  ['cobranca','Cobrança'],['fiscal','Fiscal']];
+  ['cobranca','Cobrança']];
  return `<div class="abas">${L.map(([k,t,q])=>`<button class="aba ${P.aba===k?'on':''}" onclick="carregar('${k}')">${t}${q?`<span class="n">${q}</span>`:''}</button>`).join('')}</div>`}
 function caixaErro(o){return `<div class="aviso bad">${esc(o.erro)}</div>`}
 function vResumo(){const R=P.resumo;
@@ -313,7 +310,7 @@ function linhaConta(r){const d=r.dias_restantes;
   :d<=3?`<span class="selo warn">${d} dia${d===1?'':'s'}</span>`:`<span class="selo">${d} dias</span>`);
  const doc=r.documento||r.cpf_responsavel||r.cnpj||'';
  return `<div class="rec">
-  <div class="e"><b>${esc(r.nome||'sem nome')}</b> <span class="selo ${r.sistema==='BlackFlow'?'bf':'lx'}">${esc(r.sistema)}</span>${r.assinante_num?` <span class="selo" title="Posição na ordem de contratação">nº ${String(r.assinante_num).padStart(3,'0')}${r.assinante_num<=100?' · 100 primeiros':''}</span>`:''}${r.pedido_prazo?' <span class="selo warn">pediu prazo</span>':''}
+  <div class="e"><b>${esc(r.nome||'sem nome')}</b> <span class="selo ${r.sistema==='BlackFlow'?'bf':'lx'}">${esc(r.sistema)}</span>
    <br><small class="sub">${esc(r.email||'sem e-mail')}${r.criado_em?' · entrou em '+br(r.criado_em):''}</small>
    ${r.razao_social?`<br><small class="sub">${esc(r.razao_social)}</small>`:''}
    ${doc?`<br><small class="sub mono">${esc(mascDoc(doc))}</small>`:''}
@@ -403,48 +400,6 @@ function vIdentidades(){const I=P.ident;
   <div class="f"><input placeholder="Procurar por documento, e-mail ou razão social" value="${esc(P.busca)}" oninput="buscar(this.value)"></div>
   ${L.length?L.map(linha).join(''):'<p class="vazio">Nenhum documento registrado ainda.</p>'}
   <div style="margin-top:14px"><button class="btn3" onclick="carregar('identidades',true)">Atualizar</button></div></div>`}
-function msgPromo(r){const nome=String(r.nome||'').split(' ')[0]||'';
- const fim=br(r.fim),dep=dinheiro(r.depois||79.9),at=dinheiro(r.valor||59.9);
- const t=r.dias<0
-  ? `Olá, ${nome}. O período promocional do BlackFlow, de ${at} por mês, terminou em ${fim}. A partir de agora a mensalidade é de ${dep} por mês, com todos os recursos liberados, como sempre foi. Qualquer dúvida é só me chamar por aqui.`
-  : `Olá, ${nome}. Passando para avisar com antecedência: o seu preço promocional do BlackFlow, de ${at} por mês, vale até ${fim}. A partir do dia seguinte a mensalidade passa a ser de ${dep} por mês, sem mudar nada no sistema. Não há fidelidade. Qualquer dúvida é só me chamar.`;
- return t}
-function copiarPromo(id){const r=(P.promo||[]).find(x=>x.id===id);if(!r)return;
- const t=msgPromo(r);
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Mensagem copiada.'),()=>toast('Não consegui copiar. Selecione o texto na tela.'))}
- else toast('Não consegui copiar neste navegador.')}
-async function tirarPromo(id,nome){if(!confirm('Tirar '+nome+' da promoção? O cliente volta a ser tratado como assinante do valor normal.'))return;
- const {error}=await SB.rpc('bs_promocao_remover',{p_clinica:id});
- if(error){toast(erroSql(error));return}
- toast('Cliente fora da promoção.');carregar('promocao',true)}
-function linhaPromo(r){const d=n(r.dias);
- const st=r.fim==null?'<span class="selo">sem data</span>'
-  :d<0?`<span class="selo bad">terminou há ${-d} dia${-d===1?'':'s'}</span>`
-  :d<=15?`<span class="selo warn">faltam ${d} dia${d===1?'':'s'}</span>`
-  :`<span class="selo ok">faltam ${d} dias</span>`;
- return `<div class="rec">
-  <div class="e"><b>${esc(r.nome||'sem nome')}</b> <span class="selo bf">${esc(r.codigo||'')}</span>
-   <br><small class="sub">${esc(r.email||'sem e-mail')}</small>
-   <br><small class="sub">entrou em ${br(r.inicio)} · ${dinheiro(r.valor)} por mês até ${br(r.fim)} · depois ${dinheiro(r.depois)}</small>
-   <br><small class="sub mono" style="opacity:.5">${esc(r.id||'')}</small></div>
-  <div class="d">${st}
-   <br><button class="btn3" style="margin-top:6px" onclick="copiarPromo('${esc(r.id)}')">Copiar aviso</button>
-   <button class="btn3" style="margin-top:6px" onclick="tirarPromo('${esc(r.id)}','${esc(String(r.nome||'').replace(/'/g,''))}')">Tirar</button></div></div>`}
-function vPromocao(){const L=P.promo;
- if(!L)return '<div class="painel"><p class="sub">Carregando...</p></div>';
- if(L.erro)return '<div class="painel"><h2>Black Friday</h2>'+caixaErro(L)+'</div>';
- const acabando=L.filter(x=>n(x.dias)>=0&&n(x.dias)<=15).length;
- const acabou=L.filter(x=>x.fim&&n(x.dias)<0).length;
- return `<div class="painel"><h2>Black Friday <span class="selo bf">${L.length}</span></h2>
-  <p class="sub">Quem entrou pagando o valor promocional, desde quando, até quando e qual será a mensalidade depois. O aviso ao cliente aparece sozinho dentro do sistema quando faltam trinta dias ou menos. O botão copia a mensagem pronta para mandar no WhatsApp.</p>
-  <div class="cards" style="margin-bottom:16px">
-   <div class="ct"><div class="k">Na promoção</div><div class="v">${L.length}</div><div class="x">de ${L.length?'100':'100'} vagas da oferta</div></div>
-   <div class="ct"><div class="k">Termina em até quinze dias</div><div class="v">${acabando}</div><div class="x">avise antes de cobrar o valor novo</div></div>
-   <div class="ct"><div class="k">Já terminou</div><div class="v">${acabou}</div><div class="x">troque o valor da assinatura no Asaas</div></div>
-  </div>
-  <div class="aviso neutro">Quem cobra é o Asaas. Esta tela controla o prazo e avisa; a troca do valor cobrado continua sendo feita por você, na assinatura do cliente dentro do Asaas.</div>
-  ${L.length?L.map(linhaPromo).join(''):'<p class="vazio">Ninguém na promoção ainda.</p>'}
-  <div style="margin-top:14px"><button class="btn3" onclick="carregar('promocao',true)">Atualizar</button></div></div>`}
 /* ---------- Cobrança: a chave do prestador fica aqui, não no painel do banco ----------
    A chave é gravada por uma função que só aceita o acesso mestre, e volta
    apenas com os últimos caracteres, para conferência. A tabela é fechada por
@@ -481,35 +436,7 @@ function vCobranca(){const C=P.cobranca;
  <p class="sub" style="margin:14px 0 0">A chave nunca volta inteira para esta tela, nem para o aplicativo. Se precisar trocar, grave a nova por cima.</p>
  </div>`}
 /* ---------- Fiscal: a chave do integrador que emite a NFS-e ---------- */
-async function fiscalGravar(){
- const t=document.getElementById('fs_token'),i=document.getElementById('fs_integrador'),a=document.getElementById('fs_ambiente');
- const token=String(t&&t.value||'').trim();
- if(token.length<16){toast('O token informado é curto demais.');return}
- const r=await SB.rpc('bs_fiscal_gravar',{p_token:token,p_integrador:(i&&i.value)||'focusnfe',p_ambiente:(a&&a.value)||'homologacao'});
- if(t)t.value='';
- if(r.error){toast(erroSql(r.error));return}
- toast('Token fiscal gravado. Final '+((r.data&&r.data.final)||'')+'.');
- carregar('fiscal',true);
-}
-async function fiscalApagar(){
- if(!confirm('Apagar o token fiscal? A emissão de NFS-e para de funcionar até você gravar outro.'))return;
- const r=await SB.rpc('bs_fiscal_apagar');
- if(r.error){toast(erroSql(r.error));return}
- toast('Token apagado.');carregar('fiscal',true);
-}
-function vFiscal(){const F=P.fiscal;
- if(!F)return '<div class="painel"><p class="sub">Carregando...</p></div>';
- if(F.erro)return '<div class="painel"><h2>Fiscal</h2>'+caixaErro(F)+'</div>';
- const tem=!!F.tem;
- return `<div class="painel"><h2>Fiscal</h2>
- <div class="aviso bad" style="margin:0 0 12px"><b>Esta tela saiu de uso na versão 1.47.0.</b> O token gravado aqui não emite mais nota nenhuma.</div>
- <p class="sub">A nota fiscal sai com o CNPJ da clínica que prestou o serviço, assinada pelo certificado digital dela. No integrador, quem emite é o token da empresa, criado quando aquele CNPJ e aquele certificado são cadastrados lá. Logo, um token único para todo o sistema não serve: serviria apenas se todas as notas saíssem com o mesmo CNPJ, que é exatamente o que não pode acontecer.</p>
- <p class="sub">Desde a versão 1.47.0 cada clínica grava o token dela dentro do próprio BlackFlow, em Configurações, Cadastro fiscal, e só o administrador daquela conta consegue gravar. O token fica em tabela fechada, lida apenas pelo servidor que emite a nota. A BlackSolutions não guarda token de cliente nesta tela e não emite nota no lugar de ninguém.</p>
- <p class="sub">A BlackSolutions, para as notas das assinaturas dela, também grava o token dela desse mesmo jeito, na conta dela dentro do sistema.</p>
- ${tem?'<div class="aviso bad" style="margin:12px 0">Ainda existe um token antigo gravado aqui, final '+esc(F.final||'')+'. Ele não é usado por nada. Apague.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt gh" onclick="fiscalApagar()">Apagar o token antigo</button></div>':'<div class="aviso ok" style="margin:12px 0">Nenhum token antigo gravado aqui. Nada a fazer nesta tela.</div>'}
- </div>`}
-
-function vPainel(){const V={resumo:vResumo,usuarios:vUsuarios,contas:vContas,conectados:vConectados,auditoria:vAuditoria,pagamentos:vPagamentos,identidades:vIdentidades,promocao:vPromocao,cobranca:vCobranca,fiscal:vFiscal}[P.aba]||vResumo;
+function vPainel(){const V={resumo:vResumo,usuarios:vUsuarios,contas:vContas,conectados:vConectados,auditoria:vAuditoria,pagamentos:vPagamentos,identidades:vIdentidades,cobranca:vCobranca}[P.aba]||vResumo;
  return cabecalho()+`<main class="w">${abas()}${V()}</main>`}
 function render(){
  if(!P.sessao){$('#app').innerHTML=vLogin();const f=$(P.email?'#l_senha':'#l_email');if(f)f.focus();return}
