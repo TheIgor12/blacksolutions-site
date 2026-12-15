@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BlackSolutions | BlackFlow — Gestão completa para clínicas</title>
-<meta name="description" content="BlackSolutions: criadora do BlackFlow, plataforma de gestão para podologia, estética, saúde e beleza, com agenda, pacientes, financeiro, NFS-e em preparação, prontuário, receituário e BlackPay demonstrativo.">
+<title>BlackSolutions | BlackFlow, LicitaFlow Pro e Lex Calc</title>
+<meta name="description" content="BlackSolutions, de Jaraguá do Sul: BlackFlow para clínicas e serviços com hora marcada, LicitaFlow Pro para quem vende ao poder público e Lex Calc para cálculos jurídicos.">
 <meta name="theme-color" content="#0a0820">
-<meta property="og:title" content="BlackSolutions"><meta property="og:description" content="BlackFlow é o principal produto da BlackSolutions: agenda, gestão de clínicas, financeiro, faturamento e BlackPay em desenvolvimento."><meta property="og:image" content="https://blackflow.app.br/img/blackflow-og-1200.webp"><meta property="og:url" content="https://blacksolutions.net.br/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="BlackSolutions"><meta property="og:description" content="BlackFlow, LicitaFlow Pro e Lex Calc: sistemas brasileiros da BlackSolutions."><meta property="og:image" content="https://blackflow.app.br/img/blackflow-og-1200.webp"><meta property="og:url" content="https://blacksolutions.net.br/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 
-:root{--bg:#0a0820;--bg2:#120f33;--card:#17143d;--line:#2e2a66;--txt:#f4f3ff;--mut:#b7b3e0;--v1:#5a4cfb;--v2:#1b86fb;--v3:#f139ce;--gold:#f2c264;--gold2:#ffe3a1;--green:#25d366}
+:root{--bg:#0b0d10;--bg2:#11151b;--card:#141920;--line:#262d38;--txt:#f3f5f7;--mut:#a9b3c1;--v1:#2f6bff;--v2:#1e8cf0;--v3:#38bdf8;--lf:#c7f477;--gold:#f2c264;--gold2:#ffe3a1;--green:#25d366}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
 a{color:inherit}img{max-width:100%;height:auto;display:block}
 .w{max-width:1200px;margin:0 auto;padding:0 20px}
@@ -62,22 +62,62 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 @media(max-width:900px){.eco-grid{grid-template-columns:1fr 1fr}.eco-card.large{grid-column:span 2}}
 @media(max-width:650px){.eco-grid{grid-template-columns:1fr}.eco-card.large{grid-column:span 1}}
 
+
+/* repaginação */
+body{font-family:Manrope,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;letter-spacing:-.015em}
+.glow{display:none}header{background:#0b0d10f2}
+.pc,.eco-card,.secondary-product,.tela,.vid,.preco{background:var(--card);border-color:var(--line)}
+.lexp .preco{border-color:#6b5426;background:#1a1710}
+.tela .img,.tela .img img,.tela.cel .img{background:#0e1217}
+.fundbox{background:var(--bg2);border-color:var(--line)}.fundini{background:#f3f5f7;color:#0b0d10}.fundtag{color:var(--v3)}
+.hero-main{padding:72px 20px 30px}.hero-main h1{font-size:clamp(34px,5.6vw,68px);line-height:1.05;margin:0 0 18px;max-width:15ch}
+.hero-main>p{color:var(--mut);font-size:19px;max-width:62ch;margin:0}
+.casas{margin-top:44px;border-top:1px solid var(--line)}
+.casa{display:grid;grid-template-columns:8px minmax(0,260px) minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.casa i{align-self:stretch;border-radius:4px;background:var(--c)}.casa h2{margin:0;font-size:26px}.casa p{margin:0;color:var(--mut)}.casa span{font-weight:800;color:var(--c);white-space:nowrap}.casa:hover h2{color:var(--c)}
+.lfbox{border:1px solid #3c4a2a;border-radius:22px;background:#10150e;padding:34px}
+.lfbox h2{font-size:clamp(28px,3.6vw,44px);margin:6px 0 10px;max-width:22ch}.lfbox>p{color:var(--mut);max-width:68ch}
+.lftag{color:var(--lf);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.bl{background:var(--lf);color:#12200a}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;border-top:2px solid var(--lf);padding-top:12px}.passos li:before{content:counter(p);font:800 28px Sora,sans-serif;color:var(--lf)}.passos h3{margin:4px 0;font-size:17px}.passos p{margin:0;color:var(--mut);font-size:14px}
+.lfduo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lfduo>div{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--card)}.lfduo h3{margin:0 0 8px;font-size:18px}.lfduo ul{margin:0;padding-left:18px;color:var(--mut)}
+@media(max-width:860px){.casa{grid-template-columns:6px 1fr;gap:6px 16px}.casa i{grid-row:span 3}.passos{grid-template-columns:1fr 1fr}.lfduo{grid-template-columns:1fr}}
+@media(max-width:560px){.passos{grid-template-columns:1fr}.lfbox{padding:22px}.nav .brand{font-size:18px}}
 </style>
 <script src="/blackflow-versao.js" defer></script><script src="/cliques.js" defer></script></head>
 <body>
 <div class="glow"></div>
-<header><div class="w nav"><a class="brand" href="#">Black<b>Solutions</b></a><nav><a href="#produtos" onclick="aba('bf')">BlackFlow</a><a href="#recursos">Recursos</a><a href="#blackpay">BlackPay</a><a href="#outros-produtos">Outros produtos</a><a href="#suporte">Suporte</a></nav><a class="btn bw" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20BlackSolutions." target="_blank" rel="noopener">WhatsApp</a></div></header>
+<header><div class="w nav"><a class="brand" href="#">Black<b>Solutions</b></a><nav><a href="#produtos" onclick="aba('bf')">BlackFlow</a><a href="#licitaflow">LicitaFlow Pro</a><a href="#produtos" onclick="aba('lx')">Lex Calc</a><a href="#blackpay">BlackPay</a><a href="#suporte">Suporte</a></nav><a class="btn bw" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20BlackSolutions." target="_blank" rel="noopener">WhatsApp</a></div></header>
 <main>
-<div class="w hero"><span class="eye">Tecnologia brasileira · Jaraguá do Sul, Santa Catarina</span>
- <h1>BlackFlow é o centro da <span>BlackSolutions.</span></h1>
- <p>Da primeira conversa com o paciente ao orçamento e à gestão financeira da clínica: o <b>BlackFlow</b> reúne agendamento, cadastro, anamnese, prontuário, evolução, procedimentos, cobranças, estoque, relatórios, suporte a documentos fiscais e ferramentas específicas para podologia, estética, saúde e beleza. Sem depender de várias planilhas e sistemas desconectados.</p>
- <p class="hero-note">A BlackSolutions cria e mantém o BlackFlow. O <b>BlackPay</b> é a próxima camada do ecossistema: hoje um simulador interativo, ainda sem contas bancárias, maquininhas ou Pix reais. Os projetos jurídicos seguem como linha secundária.</p>
- <div class="acts"><a class="btn bv" href="https://blackflow.app.br/app/">Conhecer o BlackFlow e testar por 7 dias</a><a class="btn bo" href="#recursos">Explorar funcionalidades</a><a class="btn bg" href="#blackpay">Conhecer o BlackPay</a></div>
- <div class="duo bf-products">
-  <a class="pc primary-product" href="https://blackflow.app.br/app/"><img src="img/blackflow-icone.png" alt="Ícone do BlackFlow"><div><h3>BlackFlow · Produto principal</h3><p>Gestão de clínicas e serviços, com planos conforme o segmento.</p></div></a>
-  <a class="pc" href="#blackpay"><span class="pay-icon">BP</span><div><h3>BlackPay · Em desenvolvimento</h3><p>Simulação de contas, Pix, maquininha, extrato e conciliação. Sem dinheiro real.</p></div></a>
+<div class="w hero-main"><span class="lftag" style="color:var(--mut)">Tecnologia brasileira · Jaraguá do Sul, Santa Catarina</span>
+ <h1>Sistemas para quem atende, disputa e calcula.</h1>
+ <p>A BlackSolutions cria e mantém três produtos, cada um para um tipo de trabalho. Escolha o seu.</p>
+ <div class="casas">
+  <a class="casa" style="--c:#5ea2ff" href="#produtos" onclick="aba('bf')"><i></i><h2>BlackFlow</h2><p>Agenda, pacientes, prontuário e financeiro para clínicas, salões e barbearias. Teste de 7 dias.</p><span>Conhecer →</span></a>
+  <a class="casa" style="--c:#c7f477" href="#licitaflow"><i></i><h2>LicitaFlow Pro</h2><p>Busca de pregões eletrônicos com prazo aberto, para empresas que vendem ao poder público. Teste de 45 dias.</p><span>Conhecer →</span></a>
+  <a class="casa" style="--c:#f2c264" href="#produtos" onclick="aba('lx')"><i></i><h2>Lex Calc</h2><p>Cálculo jurídico, liquidação de sentença, cálculo tributário e documentos para escritórios.</p><span>Conhecer →</span></a>
  </div>
 </div>
+
+<section id="licitaflow" class="w" style="margin-top:56px"><div class="lfbox">
+ <span class="lftag">LicitaFlow Pro · novo</span>
+ <h2>Encontre o pregão que a sua empresa pode disputar.</h2>
+ <p>O LicitaFlow Pro reúne pregões eletrônicos publicados no Portal Nacional de Contratações Públicas (PNCP) e mostra os que ainda têm prazo aberto, dos que vencem primeiro aos mais distantes.</p>
+ <ol class="passos">
+  <li><h3>Cadastre a empresa</h3><p>Informe o CNPJ e um e-mail. Você recebe um link de acesso, sem senha.</p></li>
+  <li><h3>Pesquise</h3><p>Por objeto, órgão ou município, filtrando pelo estado.</p></li>
+  <li><h3>Confira na fonte</h3><p>Abra a publicação oficial para ler edital, prazos e retificações.</p></li>
+  <li><h3>Dispute no portal</h3><p>A proposta e os lances são enviados por você, no portal do certame.</p></li>
+ </ol>
+ <div class="lfduo">
+  <div><h3>Disponível hoje</h3><ul><li>Busca de pregões eletrônicos com prazo aberto</li><li>Filtro por estado e pesquisa por objeto, órgão ou município</li><li>Link para a publicação oficial</li><li>Acesso por link no e-mail</li></ul></div>
+  <div><h3>Em preparação</h3><ul><li>Preço de referência por itens já homologados</li><li>Leitura automática do edital</li><li>Avisos por perfil de busca e estratégia de disputa</li><li>Envio automático de lances (ainda não funciona)</li></ul></div>
+ </div>
+ <p style="margin:22px 0 14px"><b style="font:800 30px Sora,sans-serif;color:var(--txt)">R$ 159,90</b> por mês, por empresa. Teste de 45 dias sem cartão; a assinatura não começa sozinha.</p>
+ <div class="eco-actions" style="margin:0"><a class="btn bl" href="https://licitaflowpro.com.br/cadastro.html">Criar conta e testar</a><a class="btn bo" href="https://licitaflowpro.com.br/entrar.html">Já tenho conta</a><a class="btn bo" href="https://licitaflowpro.com.br/">Site do LicitaFlow Pro</a></div>
+</div></section>
 
 <div class="w" id="produtos">
  <div class="tabs"><button class="tab on" id="tbf" onclick="aba('bf')"><img src="img/blackflow-icone.png" alt="">BlackFlow</button><button class="tab" id="tlx" onclick="aba('lx')"><img src="img/lexcalc-icone.png" alt="">Lex Calc</button></div>
@@ -101,7 +141,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
  </div>
 
  <div class="painel lexp" id="plx">
-  <div class="intro"><h2>Lex Calc — Linha jurídica secundária</h2><p>Cálculo jurídico, liquidação de sentença e cálculo tributário, com os índices buscados direto no Banco Central e cada cálculo salvo na nuvem para atualizar depois. A liquidação de sentença segue o Manual de Cálculos da Justiça Federal, com a regra de juros de cada tipo de ação, desconto de imposto de renda sobre valores recebidos acumuladamente e geração das parcelas por competência. No mesmo acesso, o LexMandato prepara procurações, declarações e contratos de honorários para as áreas cível, trabalhista e previdenciária.</p><a class="btn bg" href="https://lexcalc.app.br">Abrir o Lex Calc</a></div>
+  <div class="intro"><h2>Lex Calc</h2><p>Cálculo jurídico, liquidação de sentença e cálculo tributário, com os índices buscados direto no Banco Central e cada cálculo salvo na nuvem para atualizar depois. A liquidação de sentença segue o Manual de Cálculos da Justiça Federal, com a regra de juros de cada tipo de ação, desconto de imposto de renda sobre valores recebidos acumuladamente e geração das parcelas por competência. No mesmo acesso, o LexMandato prepara procurações, declarações e contratos de honorários para as áreas cível, trabalhista e previdenciária.</p><a class="btn bg" href="https://lexcalc.app.br">Abrir o Lex Calc</a></div>
   <div class="grade" id="glx"></div>
   <div class="preco"><span style="color:var(--mut);font-weight:700">Plano único, com os três tipos de cálculo</span><b style="color:var(--gold2)">R$ 29,90 por mês</b><p>Cálculo jurídico, liquidação de sentença e cálculo tributário, com cálculos ilimitados e salvos na nuvem. Inclui o LexMandato, onde o escritório envia os próprios modelos em Word e o sistema mantém o timbre, o cabeçalho, o rodapé e a marca d'água, reconhece sozinho os campos que mudam de cliente para cliente e gera o documento pronto para imprimir ou baixar. A conta é do escritório, não da pessoa: cada integrante da equipe cria o acesso dele com um código de convite, com perfis que definem o que cada um enxerga. Teste grátis por 14 dias.</p><a class="btn bg" href="https://lexcalc.app.br">Experimente por 7 dias gratuitamente</a></div>
  </div>
@@ -143,10 +183,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   </article>
  </div>
 </section>
-<section class="eco-section" id="outros-produtos" aria-label="Outros projetos">
- <div class="secondary-product"><span class="eco-tag">LINHA SECUNDÁRIA</span><h3>Outros projetos da BlackSolutions: Black Skull e Lex Calc</h3><p>O foco comercial e de desenvolvimento prioritário da BlackSolutions é o <b>BlackFlow</b>. Os projetos jurídicos permanecem em segundo plano. O Lex Calc, quando acessado, mantém sua plataforma própria de cálculos e documentos; não faz parte das funções do BlackPay.</p><div class="eco-actions"><a class="btn bo" href="#produtos" onclick="aba('lx')">Ver Lex Calc</a><a class="btn bo" href="https://lexcalc.app.br/" target="_blank" rel="noopener">Site Lex Calc</a></div></div>
-</section>
-<section class="w fund" id="fundador"><div class="fundbox"><div class="fundini">VM</div><div><div class="fundtag">Fundador e CEO</div><h2>Igor Vinicius Penha Martínez</h2><p>A BlackSolutions nasceu dentro de uma clínica de podologia em Jaraguá do Sul e da rotina de quem estuda e trabalha com o Direito. O BlackFlow é a prioridade da empresa e foi criado para resolver dificuldades reais da gestão clínica. O BlackPay é uma expansão planejada e está em fase demonstrativa. Os projetos jurídicos, incluindo o Lex Calc, permanecem como linha secundária, com desenvolvimento e manutenção próprios. Cada sistema é desenvolvido e mantido de perto, com atendimento direto de quem os criou.</p></div></div></section>
+<section class="w fund" id="fundador"><div class="fundbox"><div class="fundini">VM</div><div><div class="fundtag">Fundador e CEO</div><h2>Igor Vinicius Penha Martínez</h2><p>A BlackSolutions nasceu dentro de uma clínica de podologia em Jaraguá do Sul e da rotina de quem estuda e trabalha com o Direito. O BlackFlow foi criado para resolver dificuldades reais da gestão clínica. O LicitaFlow Pro atende empresas que vendem ao poder público, o Lex Calc cuida dos cálculos jurídicos e o BlackPay, uma expansão planejada, está em fase demonstrativa. Cada sistema é desenvolvido e mantido de perto, com atendimento direto de quem os criou.</p></div></div></section>
 <section class="w sup" id="suporte"><div class="supbox"><div><h2>Vendas, suporte e dúvidas</h2><p>Atendimento direto com quem desenvolveu os sistemas. Chame no WhatsApp para contratar, tirar dúvidas, pedir uma demonstração ou ajuda com a instalação. Prefere escrever? Use o e-mail, que também chega direto.</p>
   <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;font-size:15px">
    <a href="mailto:contato@blacksolutions.net.br" style="color:#cfe9dc;text-decoration:none"><b>contato@blacksolutions.net.br</b> · assuntos gerais</a>
@@ -156,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
  <div style="text-align:center"><img src="/img/tati-rosto.webp" alt="Tati, atendimento BlackSolutions" width="420" height="420" style="width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 3px rgba(37,211,102,.35);margin-bottom:10px"><div style="font-weight:800;font-size:18px">Tati</div><div style="color:#cfe9dc;font-size:13px;margin-bottom:10px">atendimento BlackFlow</div><div style="color:#cfe9dc">WhatsApp</div><div class="num">(47) 98843-2859</div><a class="btn bw" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20BlackSolutions." target="_blank" rel="noopener">Chamar no WhatsApp</a>
   <div style="margin-top:12px"><a class="btn bo" href="mailto:contato@blacksolutions.net.br">Mandar e-mail</a></div></div></div></section>
 </main>
-<footer><div class="w">© BlackSolutions · Fundador: Igor Vinicius Penha Martínez · Jaraguá do Sul, Santa Catarina · <a href="https://blackflow.app.br">blackflow.app.br</a> · <a href="https://lexcalc.app.br">lexcalc.app.br</a> · WhatsApp (47) 98843-2859 · <a href="mailto:contato@blacksolutions.net.br">contato@blacksolutions.net.br</a> · <a href="termos/">Termos de Uso</a> · <a href="privacidade/">Política de Privacidade</a></div></footer>
+<footer><div class="w">© BlackSolutions · Fundador: Igor Vinicius Penha Martínez · Jaraguá do Sul, Santa Catarina · <a href="https://blackflow.app.br">blackflow.app.br</a> · <a href="https://licitaflowpro.com.br">licitaflowpro.com.br</a> · <a href="https://lexcalc.app.br">lexcalc.app.br</a> · WhatsApp (47) 98843-2859 · <a href="mailto:contato@blacksolutions.net.br">contato@blacksolutions.net.br</a> · <a href="termos/">Termos de Uso</a> · <a href="privacidade/">Política de Privacidade</a></div></footer>
 <div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img alt=""></div>
 <a class="wa" href="https://wa.me/5547988432859" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#052b14"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
 <script>
@@ -195,6 +232,7 @@ monta('gbf',BF);monta('glx',LX);
 function aba(k){document.getElementById('pbf').classList.toggle('on',k==='bf');document.getElementById('plx').classList.toggle('on',k==='lx');document.getElementById('tbf').classList.toggle('on',k==='bf');const t=document.getElementById('tlx');t.classList.toggle('on',k==='lx');t.classList.toggle('lexon',k==='lx')}
 function z(src){const e=document.getElementById('zoom');e.querySelector('img').src=src;e.classList.add('on')}
 if(location.hash==='#lexcalc')aba('lx');
+if(location.hash==='#outros-produtos')location.hash='licitaflow';
 </script>
 
 
