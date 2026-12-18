@@ -1,0 +1,3 @@
+Base de treino do OCR em português (por.traineddata, versão "best_int" do Tesseract 4).
+Origem: projeto tesseract-ocr/tessdata_best, distribuído pelo pacote npm @tesseract.js-data/por.
+Licença: Apache License 2.0 (a mesma do Tesseract). Texto da licença: igual a tesseract.js-core-LICENSE.txt (Apache-2.0).
