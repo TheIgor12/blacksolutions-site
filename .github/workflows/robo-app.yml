@@ -1,0 +1,90 @@
+name: Robô de Transferência para Windows e Mac
+
+on:
+  push:
+    branches: [main]
+    paths: ['robo-app/**', 'robo/core.js', 'robo/import-def.js', '.github/workflows/robo-app.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robo-app
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: robo-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Testes do robô
+        run: npm run teste
+
+  windows:
+    needs: testar
+    runs-on: windows-latest
+    defaults: { run: { working-directory: robo-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Gerar o instalador
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: robo-app/saida/Robo-BlackFlow-win-x64.exe
+
+  mac:
+    needs: testar
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - maquina: macos-latest
+            arch: arm64
+          - maquina: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.maquina }}
+    defaults: { run: { working-directory: robo-app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Gerar o aplicativo
+        run: npx electron-builder --mac dir --${{ matrix.arch }} --publish never
+      - name: Assinar (assinatura local) e gerar o DMG
+        run: |
+          APP=$(ls -d saida/mac*/"Robô BlackFlow.app" | head -1)
+          codesign --force --deep --sign - "$APP"
+          mkdir -p dmg && cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname "Robô BlackFlow" -srcfolder dmg -ov -format UDZO "saida/Robo-BlackFlow-mac-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: robo-app/saida/Robo-BlackFlow-mac-${{ matrix.arch }}.dmg
+
+  publicar:
+    needs: [windows, mac]
+    if: always() && needs.windows.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: novos }
+      - name: Publicar na página de downloads do GitHub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./robo-app/package.json').version")
+          TAG="robo-v$V"
+          ls -R novos
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Robô de Transferência BlackFlow $V" --notes "Instaladores do Robô de Transferência para Windows e Mac." --latest
+          gh release upload "$TAG" novos/*/* --clobber
