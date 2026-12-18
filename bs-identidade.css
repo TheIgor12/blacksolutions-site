@@ -1,0 +1,136 @@
+/* Identidade visual da BlackSolutions, aplicada ao LicitaFlow Pro.
+   As cores saem do material da marca: fundo indigo profundo, superficie em
+   dois tons, acao em degrade violeta para azul, ciano como destaque frio e
+   ambar como aviso. Um arquivo so para todas as paginas, porque identidade
+   que mora em tres lugares vira tres identidades. */
+:root{
+  --bs-fundo:#0A061D;
+  --bs-fundo-2:#0C0825;
+  --bs-superficie:#0D1633;
+  --bs-superficie-2:#1F123E;
+  --bs-borda:#2A2350;
+  --bs-borda-viva:#4A5EF3;
+  --bs-tinta:#F4F3FF;
+  --bs-tinta-fraca:#A9A4CC;
+  --bs-violeta:#5841F1;
+  --bs-azul:#2686F4;
+  --bs-magenta:#B140F2;
+  --bs-ciano:#A8F9FC;
+  --bs-ambar:#F2CE82;
+  --bs-verde:#30EE6A;
+  --bs-acao:linear-gradient(100deg,#5841F1,#2686F4);
+  --bs-titulo:linear-gradient(100deg,#B140F2,#4D5FFF 45%,#A8F9FC);
+  --bs-raio:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bs-fundo);color:var(--bs-tinta);
+  font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* O brilho violeta das bordas e marca registrada da casa. Fica no fundo,
+   preso na tela, e nao atrapalha a leitura nem o toque. */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(760px 420px at 8% -6%, rgba(88,65,241,.34), transparent 65%),
+    radial-gradient(660px 420px at 102% 4%, rgba(38,134,244,.22), transparent 62%),
+    radial-gradient(760px 500px at 50% 108%, rgba(177,64,242,.16), transparent 68%);
+}
+body>*{position:relative;z-index:1}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--bs-ciano);outline-offset:4px;border-radius:6px}
+.bs-cerca{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+
+/* ---------------------------------------------------------------- marca */
+.bs-marca{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
+.bs-marca .selo{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--bs-acao);color:#fff;box-shadow:0 8px 22px rgba(88,65,241,.45)}
+.bs-marca em{font-style:normal;background:var(--bs-titulo);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ------------------------------------------------------------- navegacao */
+.bs-topo{display:flex;justify-content:space-between;align-items:center;gap:18px;height:84px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bs-menu{display:flex;align-items:center;gap:10px}
+.bs-link{color:var(--bs-tinta-fraca);text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.bs-link:hover{color:var(--bs-tinta);background:rgba(255,255,255,.05)}
+
+/* --------------------------------------------------------------- botoes */
+.bs-bt{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:10px;border:1px solid var(--bs-borda);text-decoration:none;font-weight:700;background:transparent;color:var(--bs-tinta);cursor:pointer;font-size:1rem;white-space:nowrap}
+.bs-bt:hover{border-color:var(--bs-borda-viva);background:rgba(74,94,243,.12)}
+.bs-bt.forte{background:var(--bs-acao);border-color:transparent;color:#fff;box-shadow:0 10px 26px rgba(88,65,241,.4)}
+.bs-bt.forte:hover{filter:brightness(1.1)}
+.bs-bt.ambar{border-color:var(--bs-ambar);color:var(--bs-ambar)}
+.bs-bt[disabled]{opacity:.55;cursor:not-allowed}
+
+/* -------------------------------------------------------------- etiqueta */
+.bs-etiqueta{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--bs-borda);border-radius:999px;background:rgba(19,16,47,.8);color:var(--bs-ciano);font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.bs-olho{font-size:.79rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bs-ciano);margin:0}
+
+/* --------------------------------------------------------------- titulos */
+.bs-h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.03;letter-spacing:-.045em;margin:18px 0 20px;text-wrap:balance}
+.bs-h1 em{font-style:normal;background:var(--bs-titulo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bs-h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.035em;margin:10px 0 16px;text-wrap:balance}
+.bs-texto{color:var(--bs-tinta-fraca);font-size:1.1rem;max-width:62ch;margin:0 0 24px}
+.bs-nota{color:var(--bs-tinta-fraca);font-size:.9rem;margin:12px 0 0}
+
+/* --------------------------------------------------------------- cartoes */
+.bs-cartao{background:linear-gradient(165deg,var(--bs-superficie),var(--bs-superficie-2));border:1px solid var(--bs-borda);border-radius:var(--bs-raio);padding:26px}
+.bs-cartao h3{margin:12px 0 8px;font-size:1.15rem;letter-spacing:-.02em}
+.bs-cartao p{margin:0;color:var(--bs-tinta-fraca)}
+.bs-numero{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--bs-acao);font-weight:800;font-size:.9rem;color:#fff}
+.bs-grade{display:grid;gap:20px}
+.bs-grade.tres{grid-template-columns:repeat(3,1fr)}
+.bs-grade.dois{grid-template-columns:repeat(2,1fr)}
+
+/* ---------------------------------------------------------------- listas */
+.bs-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bs-lista li{display:flex;gap:10px;align-items:flex-start;color:var(--bs-tinta-fraca)}
+.bs-lista .sim{color:var(--bs-verde);font-weight:800}
+.bs-lista .nao{color:var(--bs-ambar);font-weight:800}
+
+/* --------------------------------------------------------------- formulario */
+.bs-campo{display:block;margin:0 0 16px}
+.bs-campo span{display:block;font-weight:700;font-size:.92rem;margin-bottom:7px}
+.bs-campo input,.bs-campo select{width:100%;min-height:48px;padding:11px 14px;border-radius:10px;border:1px solid var(--bs-borda);background:rgba(10,6,29,.75);color:var(--bs-tinta);font:inherit}
+.bs-campo input:focus{border-color:var(--bs-borda-viva);outline:none;box-shadow:0 0 0 3px rgba(74,94,243,.28)}
+.bs-ajuda{color:var(--bs-tinta-fraca);font-size:.85rem;margin:-10px 0 16px}
+.bs-aviso{border-radius:10px;padding:13px 15px;margin:0 0 16px;border:1px solid var(--bs-borda);background:rgba(19,16,47,.8);color:var(--bs-tinta-fraca)}
+.bs-aviso.ruim{border-color:#7a3b3b;color:#ffd4d4;background:rgba(74,20,20,.5)}
+.bs-aviso.bom{border-color:#2c6b46;color:#c9ffdf;background:rgba(14,54,33,.5)}
+
+/* ----------------------------------------------------------------- rodape */
+.bs-rodape{border-top:1px solid rgba(255,255,255,.08);margin-top:64px;padding:30px 0 44px;color:var(--bs-tinta-fraca);font-size:.92rem}
+.bs-rodape nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.bs-rodape a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+
+@media(max-width:900px){
+  .bs-grade.tres,.bs-grade.dois{grid-template-columns:1fr}
+}
+/* O cabecalho era uma linha so que nao encolhia: marca com selo de 38px,
+   dois botoes com 22px de respiro de cada lado e white-space nowrap. Num
+   iPhone de 390 isso somava 52px a mais do que a tela, e o botao Criar conta
+   aparecia cortado na borda, escrito "Criar co". Medido com
+   scripts/medir-largura.mjs, nao olhado no olho: 90 pixels a mais num
+   cabecalho nao se enxergam, so se enxerga o botao cortado. */
+@media(max-width:560px){
+  .bs-cerca{width:calc(100% - 28px)}
+  .bs-topo{height:68px;gap:10px}
+  .bs-menu .bs-link{display:none}
+  .bs-menu{gap:8px;flex:0 0 auto}
+  .bs-marca{font-size:1rem;gap:9px;min-width:0}
+  .bs-marca .selo{width:32px;height:32px;border-radius:9px;flex:0 0 auto}
+  .bs-topo .bs-bt{padding:10px 15px;font-size:.95rem}
+}
+@media(max-width:430px){
+  /* Abaixo disto nao cabem a marca e dois botoes sem cortar algum. Entrar
+     vira link de texto: continua existindo, que e o que importa para quem ja
+     tem conta, e para de disputar largura com o botao principal. A area de
+     toque fica, porque .bs-bt mantem min-height de 46px. */
+  .bs-topo .bs-menu .bs-bt:not(.forte){
+    border-color:transparent;background:transparent;padding:10px 2px
+  }
+  .bs-topo .bs-bt.forte{padding:10px 13px}
+  .bs-marca{font-size:.95rem;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -3,241 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BlackSolutions | BlackFlow e LicitaFlow Pro</title>
-<meta name="description" content="BlackSolutions, de Jaraguá do Sul: BlackFlow para clínicas e serviços com hora marcada e LicitaFlow Pro para empresas que vendem ao poder público.">
-<meta name="theme-color" content="#0a0820">
-<meta property="og:title" content="BlackSolutions"><meta property="og:description" content="BlackFlow e LicitaFlow Pro: sistemas brasileiros da BlackSolutions."><meta property="og:image" content="https://blackflow.app.br/img/blackflow-og-1200.webp"><meta property="og:url" content="https://blacksolutions.net.br/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<title>BlackSolutions | BlackFlow, BlackFlow Connect e LicitaFlow Pro</title>
+<meta name="description" content="BlackSolutions, de Jaraguá do Sul: BlackFlow para clínicas, salões e barbearias, BlackFlow Connect para encontrar quem atende, LicitaFlow Pro para quem vende ao governo e o Robô de Transferência para trazer dados de outro sistema.">
+<meta name="theme-color" content="#0A061D">
+<meta property="og:title" content="BlackSolutions"><meta property="og:description" content="BlackFlow, BlackFlow Connect, LicitaFlow Pro e Robô de Transferência: sistemas brasileiros da BlackSolutions."><meta property="og:image" content="https://blackflow.app.br/img/blackflow-og-1200.webp"><meta property="og:url" content="https://blacksolutions.net.br/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/bs-identidade.css?v=20261218">
 <style>
-
-:root{--bg:#0b0d10;--bg2:#11151b;--card:#141920;--line:#262d38;--txt:#f3f5f7;--mut:#a9b3c1;--v1:#2f6bff;--v2:#1e8cf0;--v3:#38bdf8;--lf:#c7f477;--gold:#f2c264;--gold2:#ffe3a1;--green:#25d366}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
-a{color:inherit}img{max-width:100%;height:auto;display:block}
-.w{max-width:1200px;margin:0 auto;padding:0 20px}
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px 400px at 10% 0%,#7b5cff40,transparent 70%),radial-gradient(600px 400px at 95% 10%,#00d1ff30,transparent 70%),radial-gradient(700px 500px at 50% 100%,#ff4fd820,transparent 70%)}
-header,main,footer{position:relative;z-index:1}
-header{position:sticky;top:0;z-index:20;background:#0a0820d9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:20px;height:68px}.brand{font-weight:800;font-size:21px;text-decoration:none;letter-spacing:.2px}.brand b{background:linear-gradient(90deg,var(--v1),var(--v2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav nav{display:flex;gap:6px;margin-left:auto}.nav nav a{text-decoration:none;color:var(--mut);font-weight:600;padding:8px 12px;border-radius:10px}.nav nav a:hover{color:#fff;background:#ffffff10}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 20px;border:1px solid transparent;transition:transform .15s}.btn:hover{transform:translateY(-1px)}
-.bv{background:linear-gradient(90deg,var(--v1),var(--v2));color:#fff;box-shadow:0 8px 24px #7b5cff55}.bo{border-color:#4a4590;color:#fff;background:#ffffff08}.bg{background:linear-gradient(90deg,#ffe3a1,#e2a43c);color:#2a1a02;box-shadow:0 8px 24px #f2c26440}.bw{background:var(--green);color:#052b14}
-.hero{padding:90px 0 50px;text-align:center}.hero .eye{display:inline-block;padding:6px 14px;border:1px solid #4a4590;border-radius:30px;color:var(--mut);font-size:13px;font-weight:700;margin-bottom:18px}
-.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;margin:0 0 18px;font-weight:800}.hero h1 span{background:linear-gradient(90deg,var(--v1),var(--v2),var(--v3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:19px;max-width:760px;margin:0 auto 28px}.hero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0 20px}.precos{margin-top:50px;align-items:stretch}.precos .preco{margin:0;max-width:none;display:flex;flex-direction:column}.precos .preco p{flex:1 1 auto;margin-bottom:18px}.precos .pbt{margin-top:auto;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.pc{border-radius:20px;padding:26px;border:1px solid var(--line);background:linear-gradient(160deg,#1c1850,#120f33);display:flex;gap:16px;align-items:center;text-decoration:none}
-.pc img{width:64px;height:64px;border-radius:16px;object-fit:cover}.pc h3{margin:0;font-size:22px}.pc p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.pc.lex{background:linear-gradient(160deg,#2a1f0c,#120f33);border-color:#6b5426}.pc.lex h3{font-family:"Playfair Display",Georgia,serif;color:var(--gold2)}
-.tabs{display:flex;gap:10px;justify-content:center;margin:60px 0 10px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:#ffffff08;color:var(--mut);font:inherit;font-weight:800;font-size:17px;padding:14px 26px;border-radius:14px;cursor:pointer;display:flex;align-items:center;gap:10px}
-.tab img{width:28px;height:28px;border-radius:8px}.tab.on{color:#fff;background:linear-gradient(90deg,var(--v1),var(--v2));border-color:transparent;box-shadow:0 10px 30px #7b5cff55}.tab.on.lexon{background:linear-gradient(90deg,#ffe3a1,#e2a43c);color:#2a1a02;box-shadow:0 10px 30px #f2c26440}
-.painel{display:none}.painel.on{display:block}
-.intro{text-align:center;max-width:820px;margin:20px auto 34px}.intro h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 10px}.intro p{color:var(--mut);margin:0 0 18px;font-size:17px}
-.lexp .intro h2{font-family:"Playfair Display",Georgia,serif;color:var(--gold2)}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.vid{margin:0 0 26px;background:linear-gradient(180deg,#151235,#0b0920);border:1px solid var(--line);border-radius:18px;padding:16px}
-.vid video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
-.vid .leg{color:var(--mut);font-size:13px;margin:12px 2px 0;text-align:center}
-.tela{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.tela .img{background:#0c0a26;cursor:zoom-in;border-bottom:1px solid var(--line);overflow:hidden}.tela .img img{display:block;width:100%;height:auto;aspect-ratio:1440/900;transition:transform .3s;background:#0c0a26}.tela .img:hover img{transform:scale(1.02)}
-.tela .tx{padding:18px 20px 22px}.tela h3{margin:0 0 6px;font-size:19px}.tela p{margin:0;color:var(--mut);font-size:15px}
-.tela .n{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--v1),var(--v2));border-radius:20px;padding:2px 10px;margin-bottom:8px}
-.lexp .tela{background:#151225;border-color:#4a3c1e}.lexp .tela .n{background:linear-gradient(90deg,#ffe3a1,#e2a43c);color:#2a1a02}.lexp .tela h3{color:var(--gold2)}
-.tela.cel{grid-row:span 2}.tela.cel .img{display:flex;justify-content:center;align-items:center;flex:1;padding:18px;background:linear-gradient(160deg,#1c1850,#0c0a26)}.tela.cel .img img{width:auto;height:560px;max-height:560px;aspect-ratio:1170/1992;border-radius:22px;border:6px solid #000}
-.preco{margin:50px auto 0;max-width:820px;text-align:center;border-radius:22px;padding:30px;border:1px solid #4a4590;background:linear-gradient(140deg,#7b5cff30,#00d1ff20)}.preco b{font-size:42px;display:block}.preco p{color:var(--mut);margin:6px 0 18px}
-.lexp .preco{border-color:#6b5426;background:linear-gradient(140deg,#f2c26425,#120f33)}
-section.sup{margin:80px 0 40px}.fund{margin:80px 0 0}.fundbox{display:flex;gap:28px;align-items:center;padding:34px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(56,189,248,.10))}.fundini{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 34px "Playfair Display",Georgia,serif;color:#fff;background:linear-gradient(135deg,#7c5cff,#ec4899)}.fundtag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f0abfc;margin-bottom:6px}.fundbox h2{margin:0 0 10px;font-family:"Playfair Display",Georgia,serif;font-size:30px}.fundbox p{margin:0;opacity:.85;line-height:1.65}@media (max-width:700px){.fundbox{flex-direction:column;text-align:center;padding:24px}}.supbox{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;border-radius:24px;padding:34px;background:linear-gradient(120deg,#0f3d2a,#120f33);border:1px solid #1f6a47}
-.supbox h2{margin:0 0 8px;font-size:30px}.supbox p{color:#cfe9dc;margin:0}.num{font-size:32px;font-weight:800;margin:4px 0 14px}
-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
-.wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #0009;z-index:30}
-.zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}.zoom.on{display:flex}.zoom img{max-height:92vh;width:auto;border-radius:12px}
-@media (max-width:860px){.duo,.grade,.supbox{grid-template-columns:1fr}.tela.cel{grid-row:auto}.tela.cel .img img{height:auto;max-height:70vh;width:100%;max-width:300px}.nav nav{display:none}.hero{padding:56px 0 30px}}
-
-.hero-note{border-left:3px solid #00d1ff;padding:10px 16px;background:rgba(0,209,255,.065);border-radius:0 10px 10px 0}
-.bf-products .pc.primary-product{border-color:rgba(0,209,255,.55);background:linear-gradient(105deg,rgba(0,209,255,.09),rgba(123,92,255,.11))}
-.pay-icon{display:grid;place-items:center;min-width:56px;height:56px;border-radius:15px;color:#fff;font-weight:900;background:linear-gradient(135deg,#7b5cff,#00d1ff);letter-spacing:-1px}
-.eco-section{max-width:1180px;margin:54px auto 0;padding:0 18px}.eco-head{max-width:800px;margin:0 auto 25px;text-align:center}.eco-head h2{font-size:clamp(27px,3vw,40px);margin:0 0 9px}.eco-head p{color:var(--mut);line-height:1.7}.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.eco-card{background:linear-gradient(145deg,#17143d,#0b1025);border:1px solid #393365;padding:23px;border-radius:18px}.eco-card h3{font-size:18px;margin:0 0 9px}.eco-card p{color:var(--mut);line-height:1.7;font-size:14px}.eco-card ul{padding-left:20px;color:#d1d0ed;line-height:1.75}.eco-tag{display:inline-block;color:#90f2ff;background:#0c4855;border-radius:24px;padding:4px 10px;font-size:11px;font-weight:800;margin-bottom:11px}.eco-tag.pending{background:#4d3418;color:#ffd993}.eco-card.large{grid-column:span 2}.eco-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.eco-card .btn{margin-top:10px}.ecokey{display:flex;align-items:center;gap:12px;font-weight:750}.ecokey span{color:#00d1ff;font-size:24px}.eco-muted{color:#b7b3e0}.eco-disclaimer{border:1px solid #755928;background:#251f15;border-radius:12px;color:#f5d3a0;padding:16px;margin:20px 0}.eco-table{width:100%;border-collapse:collapse}.eco-table td,.eco-table th{border-bottom:1px solid #393365;padding:12px;text-align:left}.eco-table th{color:#aaa9cb}.secondary-product{margin-top:36px;padding:20px 24px;border:1px solid #393365;border-radius:16px;background:#12112f}.secondary-product p{color:var(--mut)}.guide-link{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.eco-card a:not(.btn){color:#a6d5ff;font-weight:700}
-@media(max-width:900px){.eco-grid{grid-template-columns:1fr 1fr}.eco-card.large{grid-column:span 2}}
-@media(max-width:650px){.eco-grid{grid-template-columns:1fr}.eco-card.large{grid-column:span 1}}
-
-
-/* repaginação */
-body{font-family:Manrope,"Segoe UI",Roboto,Arial,sans-serif}
-h1,h2,h3{font-family:Sora,Manrope,sans-serif;letter-spacing:-.015em}
-.glow{display:none}header{background:#0b0d10f2}
-.pc,.eco-card,.secondary-product,.tela,.vid,.preco{background:var(--card);border-color:var(--line)}
-.lexp .preco{border-color:#6b5426;background:#1a1710}
-.tela .img,.tela .img img,.tela.cel .img{background:#0e1217}
-.fundbox{background:var(--bg2);border-color:var(--line)}.fundini{background:#f3f5f7;color:#0b0d10}.fundtag{color:var(--v3)}
-.hero-main{padding:72px 20px 30px}.hero-main h1{font-size:clamp(34px,5.6vw,68px);line-height:1.05;margin:0 0 18px;max-width:15ch}
-.hero-main>p{color:var(--mut);font-size:19px;max-width:62ch;margin:0}
-.casas{margin-top:44px;border-top:1px solid var(--line)}
-.casa{display:grid;grid-template-columns:8px minmax(0,260px) minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.casa i{align-self:stretch;border-radius:4px;background:var(--c)}.casa h2{margin:0;font-size:26px}.casa p{margin:0;color:var(--mut)}.casa span{font-weight:800;color:var(--c);white-space:nowrap}.casa:hover h2{color:var(--c)}
-.lfbox{border:1px solid #3c4a2a;border-radius:22px;background:#10150e;padding:34px}
-.lfbox h2{font-size:clamp(28px,3.6vw,44px);margin:6px 0 10px;max-width:22ch}.lfbox>p{color:var(--mut);max-width:68ch}
-.lftag{color:var(--lf);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.bl{background:var(--lf);color:#12200a}
-.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0;padding:0;list-style:none;counter-reset:p}
-.passos li{counter-increment:p;border-top:2px solid var(--lf);padding-top:12px}.passos li:before{content:counter(p);font:800 28px Sora,sans-serif;color:var(--lf)}.passos h3{margin:4px 0;font-size:17px}.passos p{margin:0;color:var(--mut);font-size:14px}
-.lfduo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lfduo>div{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--card)}.lfduo h3{margin:0 0 8px;font-size:18px}.lfduo ul{margin:0;padding-left:18px;color:var(--mut)}
-@media(max-width:860px){.casa{grid-template-columns:6px 1fr;gap:6px 16px}.casa i{grid-row:span 3}.passos{grid-template-columns:1fr 1fr}.lfduo{grid-template-columns:1fr}}
-@media(max-width:560px){.passos{grid-template-columns:1fr}.lfbox{padding:22px}.nav .brand{font-size:18px}}
-.lfh{margin:32px 0 10px;font-size:21px}.lftri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lftri>div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}.lftri h4{margin:0 0 6px;font-size:16px}.lftri p,.lfp,.lfl,.faq p{color:var(--mut)}.lftri p{margin:0;font-size:14px}.lfp{max-width:75ch;line-height:1.7}.lfl{padding-left:18px;line-height:1.8}
-.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}
-@media(max-width:860px){.lftri{grid-template-columns:1fr}}
+/* Pagina da BlackSolutions. A base (cores, botoes, cartoes, topo e rodape) e a
+   mesma do LicitaFlow Pro, em bs-identidade.css. Aqui so o que e desta pagina. */
+.sec{margin-top:96px;scroll-margin-top:90px}
+.topo-fixo{position:sticky;top:0;z-index:20;background:rgba(10,6,29,.86);backdrop-filter:blur(12px)}
+.bs-menu .bs-link{font-weight:600;font-size:.95rem}
+.heroi{padding:70px 0 10px}
+.heroi .bs-texto{font-size:1.18rem}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+/* cartoes de produto */
+.produtos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.produto{display:flex;flex-direction:column;text-decoration:none;position:relative;overflow:hidden}
+.produto:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c,var(--bs-acao))}
+.produto .tipo{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c2,var(--bs-ciano))}
+.produto h3{font-size:1.35rem!important;margin:8px 0 8px!important}
+.produto p{flex:1}
+.produto .ir{margin-top:16px;font-weight:800;color:var(--bs-tinta)}
+.produto:hover{border-color:var(--bs-borda-viva)}
+.produto.largo{grid-column:span 2}
+/* blocos de recursos */
+.recursos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.recursos .bs-cartao ul{margin:10px 0 0;padding-left:18px;color:var(--bs-tinta-fraca);line-height:1.75}
+.selo-novo{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:rgba(48,238,106,.14);color:var(--bs-verde);border:1px solid rgba(48,238,106,.35);margin-left:6px;vertical-align:2px}
+.selo-prep{background:rgba(242,206,130,.12);color:var(--bs-ambar);border-color:rgba(242,206,130,.35)}
+/* segmentos */
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.seg{border-top:3px solid var(--s)}
+.seg h3{display:flex;align-items:center;gap:8px}
+.seg ul{margin:8px 0 12px;padding-left:18px;color:var(--bs-tinta-fraca);line-height:1.7;font-size:.95rem}
+.seg a{color:var(--bs-ciano);font-weight:700;font-size:.92rem}
+/* galeria de telas */
+.grade-telas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.tela{background:linear-gradient(165deg,var(--bs-superficie),var(--bs-superficie-2));border:1px solid var(--bs-borda);border-radius:var(--bs-raio);overflow:hidden}
+.tela button{all:unset;cursor:zoom-in;display:block;width:100%}
+.tela img{display:block;width:100%;height:auto;aspect-ratio:1440/900;object-fit:cover;background:#0c0a26}
+.tela .tx{padding:14px 16px 18px}.tela h3{margin:0 0 4px;font-size:1rem}.tela p{margin:0;color:var(--bs-tinta-fraca);font-size:.9rem}
+.mais-telas{margin-top:14px}
+.mais-telas summary{cursor:pointer;font-weight:800;color:var(--bs-ciano);min-height:44px;display:flex;align-items:center}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}.zoom.on{display:flex}.zoom img{max-height:92vh;max-width:100%;width:auto;border-radius:12px}
+/* video */
+.video{margin-top:26px;padding:14px}
+.video video{width:100%;display:block;border-radius:10px;background:#000;aspect-ratio:16/9}
+.video p{text-align:center;font-size:.86rem;margin-top:10px}
+/* precos */
+.precos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.preco b{display:block;font-size:2.2rem;letter-spacing:-.03em;margin:6px 0 4px}
+.preco .acoes{margin-top:18px}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0 0;padding:0;list-style:none}
+.passos li{border-top:2px solid var(--bs-borda-viva);padding-top:12px}
+.passos h3{margin:10px 0 4px;font-size:1.02rem}.passos p{margin:0;color:var(--bs-tinta-fraca);font-size:.93rem}
+.faixa-num{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0 0}
+.faixa-num div{min-width:150px}.faixa-num b{display:block;font-size:1.9rem;letter-spacing:-.03em;background:var(--bs-titulo);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faixa-num span{color:var(--bs-tinta-fraca);font-size:.9rem}
+.faq details{border-bottom:1px solid var(--bs-borda);padding:12px 0}.faq summary{cursor:pointer;font-weight:700;min-height:32px}.faq p{margin:8px 0 0;color:var(--bs-tinta-fraca)}
+.aviso-ambar{border:1px solid rgba(242,206,130,.4);background:rgba(242,206,130,.08);color:#f5dfb0;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:.95rem}
+/* fundador e suporte */
+.fundador{display:flex;gap:26px;align-items:center}
+.inicial{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:2rem;background:var(--bs-acao);color:#fff}
+.suporte{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.suporte a.mail{display:block;color:var(--bs-tinta-fraca);text-decoration:none;min-height:36px}
+.suporte a.mail b{color:var(--bs-tinta)}
+.tati{text-align:center}.tati img{width:128px;height:128px;border-radius:50%;object-fit:cover;margin:0 auto 10px;box-shadow:0 0 0 3px rgba(48,238,106,.35)}
+.tati .num{font-size:1.7rem;font-weight:800;margin:4px 0 12px}
+.bs-bt.zap{background:var(--bs-verde);color:#04260f;border-color:transparent}
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--bs-verde);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:30}
+@media(max-width:1000px){.produtos,.recursos,.segs,.grade-telas{grid-template-columns:1fr 1fr}.produto.largo{grid-column:span 2}.bs-menu .bs-link{display:none}}
+@media(max-width:700px){.produtos,.recursos,.segs,.grade-telas,.precos,.suporte{grid-template-columns:1fr}.produto.largo{grid-column:auto}.passos{grid-template-columns:1fr 1fr}.fundador{flex-direction:column;text-align:center}.heroi{padding-top:40px}.sec{margin-top:72px}}
+@media(max-width:430px){.passos{grid-template-columns:1fr}}
 </style>
-<script src="/blackflow-versao.js" defer></script><script src="/cliques.js" defer></script></head>
+<script src="/blackflow-versao.js" defer></script><script src="/cliques.js" defer></script>
+</head>
 <body>
-<div class="glow"></div>
-<header><div class="w nav"><a class="brand" href="#">Black<b>Solutions</b></a><nav><a href="#produtos" onclick="aba('bf')">BlackFlow</a><a href="#licitaflow">LicitaFlow Pro</a><a href="#blackpay">BlackPay</a><a href="#suporte">Suporte</a></nav><a class="btn bw" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20BlackSolutions." target="_blank" rel="noopener">WhatsApp</a></div></header>
-<main>
-<div class="w hero-main"><span class="lftag" style="color:var(--mut)">Tecnologia brasileira · Jaraguá do Sul, Santa Catarina</span>
- <h1>Sistemas para quem atende e para quem vende ao governo.</h1>
- <p>A BlackSolutions cria e mantém dois sistemas, cada um para um tipo de trabalho. Escolha o seu.</p>
- <div class="casas">
-  <a class="casa" style="--c:#5ea2ff" href="#produtos" onclick="aba('bf')"><i></i><h2>BlackFlow</h2><p>Agenda, pacientes, prontuário e financeiro para clínicas, salões e barbearias. Teste de 7 dias.</p><span>Conhecer →</span></a>
-  <a class="casa" style="--c:#c7f477" href="#licitaflow"><i></i><h2>LicitaFlow Pro</h2><p>Busca de licitações com prazo aberto, para empresas que vendem ao poder público. Teste de 45 dias.</p><span>Conhecer →</span></a>
- </div>
-</div>
+<header class="topo-fixo"><div class="bs-cerca bs-topo">
+ <a class="bs-marca" href="#inicio"><span class="selo">B</span><span>Black<em>Solutions</em></span></a>
+ <nav class="bs-menu" aria-label="Seções">
+  <a class="bs-link" href="#blackflow">BlackFlow</a>
+  <a class="bs-link" href="#connect">Connect</a>
+  <a class="bs-link" href="#licitaflow">LicitaFlow Pro</a>
+  <a class="bs-link" href="#robo">Robô</a>
+  <a class="bs-link" href="#suporte">Suporte</a>
+  <a class="bs-bt forte" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20BlackSolutions." target="_blank" rel="noopener">Falar conosco</a>
+ </nav>
+</div></header>
 
-<section id="licitaflow" class="w" style="margin-top:56px"><div class="lfbox">
- <span class="lftag">LicitaFlow Pro · novo</span>
- <h2>Encontre a licitação que a sua empresa pode disputar.</h2>
- <p>O LicitaFlow Pro reúne licitações publicadas no Portal Nacional de Contratações Públicas (PNCP) e mostra as que ainda têm prazo aberto, das que vencem primeiro às mais distantes.</p>
- <ol class="passos">
-  <li><h3>Cadastre a empresa</h3><p>Informe o CNPJ e um e-mail. Você recebe um link de acesso, sem senha.</p></li>
-  <li><h3>Pesquise</h3><p>Por objeto, órgão ou município, filtrando pelo estado.</p></li>
-  <li><h3>Confira na fonte</h3><p>Abra a publicação oficial para ler edital, prazos e retificações.</p></li>
-  <li><h3>Dispute no portal</h3><p>A proposta e os lances são enviados por você, no portal do certame.</p></li>
- </ol>
- <div class="lfduo">
-  <div><h3>Disponível hoje</h3><ul><li>Busca de licitações com prazo aberto: pregão, concorrência, dispensa, leilão, concurso e credenciamento</li><li>Filtro por estado e modalidade, e pesquisa por objeto, órgão ou município</li><li>Link para a publicação oficial</li><li>Avisos na tela por perfil de busca (sem e-mail)</li><li>Acesso por link no e-mail</li></ul></div>
-  <div><h3>Em preparação</h3><ul><li>Preço de referência por itens já homologados, dos últimos 24 meses no máximo</li><li>Leitura automática do edital</li><li>Estratégia de disputa</li><li>Envio automático de lances (ainda não funciona)</li></ul></div>
+<main id="inicio">
+<section class="bs-cerca heroi">
+ <span class="bs-etiqueta">Tecnologia brasileira · Jaraguá do Sul, Santa Catarina</span>
+ <h1 class="bs-h1">Sistemas para quem <em>cuida de pessoas</em> e para quem <em>vende ao governo</em>.</h1>
+ <p class="bs-texto">A BlackSolutions cria e mantém ferramentas que trabalham juntas: o BlackFlow para clínicas, salões e barbearias; o BlackFlow Connect para o público encontrar quem atende; o LicitaFlow Pro para empresas que disputam licitações; e o Robô de Transferência para trazer os dados do sistema antigo.</p>
+ <div class="acoes"><a class="bs-bt forte" href="#produtos">Conhecer as ferramentas</a><a class="bs-bt" href="#suporte">Pedir uma demonstração</a></div>
+
+ <div class="produtos" id="produtos">
+  <a class="bs-cartao produto largo" href="#blackflow" style="--c:linear-gradient(100deg,#5841F1,#2686F4)"><span class="tipo">Gestão · clínicas, salões e barbearias</span><h3>BlackFlow<span data-bf-versao></span></h3><p>Agenda, pacientes, prontuário, anamnese, financeiro, estoque, documentos e WhatsApp em um lugar só. Seis especialidades: Podologia, Estética, Clínica Integrada (beleza), Barbearia, Odontologia e Biomedicina. Funciona no computador e no celular.</p><span class="ir">Teste grátis de 7 dias →</span></a>
+  <a class="bs-cartao produto" href="#connect" style="--c:#A8F9FC;--c2:#A8F9FC"><span class="tipo">Vitrine pública</span><h3>BlackFlow Connect</h3><p>O público encontra estabelecimentos que usam o BlackFlow, por cidade e serviço, e consulta os horários de cada um.</p><span class="ir">Conhecer →</span></a>
+  <a class="bs-cartao produto" href="#licitaflow" style="--c:#c7f477;--c2:#c7f477"><span class="tipo">Licitações</span><h3>LicitaFlow Pro</h3><p>Licitações com prazo aberto em todo o Brasil, filtradas por estado, modalidade e objeto, com link para a publicação oficial.</p><span class="ir">Teste grátis de 45 dias →</span></a>
+  <a class="bs-cartao produto" href="#robo" style="--c:#B140F2;--c2:#e0a8ff"><span class="tipo">Migração de dados</span><h3>Robô de Transferência</h3><p>Traz pacientes, financeiro, agenda e anamneses de outro sistema por Excel, PDF ou foto, e organiza as fotos dos pacientes.</p><span class="ir">Conhecer →</span></a>
+  <a class="bs-cartao produto" href="#blackpay" style="--c:#F2CE82;--c2:#F2CE82"><span class="tipo">Em preparação · simulação</span><h3>BlackPay</h3><p>Pagamentos pensados para o BlackFlow. Hoje é uma demonstração: não movimenta dinheiro real.</p><span class="ir">Ver a demonstração →</span></a>
+ </div>
+</section>
+
+<!-- ============================== BLACKFLOW ============================== -->
+<section class="bs-cerca sec" id="blackflow">
+ <p class="bs-olho">BlackFlow</p>
+ <h2 class="bs-h2">A clínica inteira em um sistema, do agendamento ao recibo.</h2>
+ <p class="bs-texto">Os módulos variam conforme a especialidade, o plano, as permissões de cada pessoa da equipe e as integrações habilitadas. Nota fiscal e receitas exigem configuração e validação próprias.</p>
+ <div class="acoes"><a class="bs-bt forte" href="https://blackflow.app.br">Criar conta e testar 7 dias</a><a class="bs-bt" href="/manual/">Manual atualizado</a><a class="bs-bt" href="https://blackflow.app.br/download/Manual_BlackFlow.pdf" target="_blank" rel="noopener">Guia geral em PDF</a></div>
+
+ <div class="recursos">
+  <article class="bs-cartao"><span class="bs-olho">Atendimento</span><h3>Agenda, pacientes e retorno</h3><ul><li>Agenda por dia, semana e profissional, com cores por situação</li><li>Agendamento online pelo link da própria clínica</li><li>Confirmação do dia seguinte pronta para o WhatsApp</li><li>Aniversariantes, alertas de retorno e indicações</li><li>Orçamentos em PDF com os preços do cadastro</li></ul></article>
+  <article class="bs-cartao"><span class="bs-olho">Prontuário</span><h3>Saúde e documentação</h3><ul><li>Anamnese própria de cada especialidade</li><li>Evolução com fotos de antes e depois</li><li>Receituário, termos, contratos e papel timbrado</li><li>Acesso ao prontuário só para quem pode ver</li><li>Registro de quem abriu e alterou cada ficha</li></ul></article>
+  <article class="bs-cartao"><span class="bs-olho">Financeiro</span><h3>Recebimentos e controle</h3><ul><li>Contas a pagar e a receber, parcelas e recibos</li><li>Pix da própria clínica com QR Code</li><li>Comanda, caixa do dia, comissões e estoque por lote</li><li>Vouchers, pacotes e crédito do cliente</li><li>Mais de 20 relatórios e resumo para o Imposto de Renda</li></ul></article>
+  <article class="bs-cartao"><span class="bs-olho">Imagem clínica</span><h3>Mapas e fotos guiadas</h3><ul><li>Mapa estético com região, lado, produto e lote</li><li>Registro facial em 7 poses, com consentimento</li><li>Odontograma e mapa dos pés para podologia</li><li>Fotos pelo celular que aparecem no computador</li></ul></article>
+  <article class="bs-cartao"><span class="bs-olho">Comunicação</span><h3>WhatsApp e ajuda <span class="selo-novo">NOVO</span></h3><ul><li>Lembretes automáticos pelo WhatsApp com a conta da própria clínica <span class="selo-novo selo-prep">EM ATIVAÇÃO</span></li><li>Tati, assistente com inteligência artificial dentro do sistema, que responde dúvidas e mostra o passo a passo</li><li>Novidades da versão para cada especialidade</li></ul></article>
+  <article class="bs-cartao"><span class="bs-olho">Dados e fiscal</span><h3>Importação, cópias e NFS-e</h3><ul><li>Importação de outro sistema, inclusive Clinicorp, sem duplicar registros</li><li>Exportação de tudo para Excel</li><li>Cadastro fiscal e rascunho de NFS-e <span class="selo-novo selo-prep">CONFIGURAÇÃO</span></li><li>Funciona em vários aparelhos ao mesmo tempo</li></ul></article>
  </div>
 
- <h3 class="lfh">Para quem é</h3>
- <div class="lftri">
-  <div><h4>Micro e pequenas empresas</h4><p>Para quem quer começar a vender para prefeituras e órgãos públicos e não sabe onde procurar.</p></div>
-  <div><h4>Comércio e distribuidores</h4><p>Para quem fornece material, equipamento ou insumo e quer pesquisar por produto e por estado.</p></div>
-  <div><h4>Prestadores de serviço</h4><p>Para quem presta limpeza, manutenção, tecnologia ou obra e precisa acompanhar prazos.</p></div>
+ <div class="bs-cartao video">
+  <video controls preload="metadata" poster="https://blackflow.app.br/img/blackflow-ecossistema-capa.jpg" playsinline aria-label="Apresentação do BlackFlow">
+   <source src="https://blackflow.app.br/download/BlackFlow_ecossistema_2026_narrado.mp4" type="video/mp4">
+   <a href="https://blackflow.app.br/download/BlackFlow_ecossistema_2026_narrado.mp4">Assistir à apresentação</a>
+  </video>
+  <p class="bs-nota">Apresentação gravada em uma versão anterior: a tela de hoje tem o visual novo e mais módulos. O BlackPay mostrado é demonstrativo.</p>
  </div>
- <h3 class="lfh">O que você vê em cada oportunidade</h3>
- <ul class="lfl"><li>Órgão comprador, município e estado</li><li>Objeto da contratação, como foi publicado</li><li>Modalidade e prazo para enviar a proposta</li><li>Valor estimado, quando o órgão divulga (orçamento sigiloso aparece como "não informado")</li><li>Número de controle no PNCP e link para a publicação oficial</li></ul>
- <h3 class="lfh">Como funcionam os lances</h3>
- <p class="lfp">A disputa acontece no portal indicado no edital, e não dentro do LicitaFlow Pro. No Compras.gov.br, a Instrução Normativa SEGES/ME nº 73/2022 permite que o fornecedor registre, junto com a proposta, o valor mínimo que aceita, e o próprio sistema do governo envia os lances até esse limite. Cada portal tem suas regras e alguns cobram do fornecedor uma mensalidade ou taxa própria, paga diretamente a eles e não incluída na assinatura. Leia sempre o edital.</p>
- <h3 class="lfh">Perguntas frequentes</h3>
- <div class="faq">
-  <details><summary>O LicitaFlow Pro dá lances por mim?</summary><p>Não. Hoje a proposta e os lances são enviados por você, no portal do certame.</p></details>
-  <details><summary>Preciso de CNPJ?</summary><p>Sim. O cadastro é só para empresas com CNPJ ativo.</p></details>
-  <details><summary>O teste vira cobrança sozinho?</summary><p>Não. São 45 dias de teste sem cartão. A assinatura só começa se você contratar.</p></details>
-  <details><summary>Posso cancelar?</summary><p>Sim, pela própria ferramenta. Há também o direito de arrependimento de 7 dias, com devolução integral.</p></details>
-  <details><summary>Há limite de usuários?</summary><p>Não há limite de usuários por empresa.</p></details>
-  <details><summary>Assinar garante que vou vencer?</summary><p>Não. O sistema ajuda a encontrar e organizar oportunidades. Habilitação, preço e resultado dependem da empresa e das regras do edital.</p></details>
-  <details><summary>Posso confiar só na tela do sistema?</summary><p>Confirme sempre prazo, retificações e suspensões na publicação oficial antes de decidir.</p></details>
+
+ <h3 class="bs-h2" style="font-size:1.6rem;margin-top:44px">Veja por dentro</h3>
+ <div class="grade-telas" id="telas1"></div>
+ <details class="mais-telas"><summary>Ver mais telas</summary><div class="grade-telas" id="telas2"></div></details>
+</section>
+
+<!-- ============================== SEGMENTOS ============================== -->
+<section class="bs-cerca sec" id="segmentos">
+ <p class="bs-olho">Por especialidade</p>
+ <h2 class="bs-h2">Cada especialidade com a sua tela, a sua anamnese e a sua cor.</h2>
+ <p class="bs-texto">A clínica escolhe a especialidade no cadastro. O nome das telas, os campos e até o visual mudam junto.</p>
+ <div class="segs">
+  <article class="bs-cartao seg" style="--s:#3d8fd1"><h3>Podologia</h3><ul><li>Anamnese de podologia e controle de sessões</li><li>Mapa dos pés para marcar a região tratada</li><li>Evolução com fotos e alerta de retorno</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Podologia.pdf">Manual de Podologia</a></article>
+  <article class="bs-cartao seg" style="--s:#c48b80"><h3>Estética</h3><ul><li>Pacotes de sessões e avaliação corporal e facial</li><li>Fotos de antes e depois e termos</li><li>Produtos por lote, protocolos e equipamentos</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Estetica.pdf">Manual de Estética</a></article>
+  <article class="bs-cartao seg" style="--s:#e3a6b4"><h3>Clínica Integrada · beleza <span class="selo-novo">NOVO</span></h3><ul><li>Escolha como a equipe trabalha: profissionais independentes, salão-parceiro (Lei 13.352/2016) ou da casa</li><li>Três níveis de acesso: a proprietária vê tudo, cada profissional vê só a própria agenda e a recepção vê a casa inteira</li><li>Comanda com vários serviços, comissões, fidelidade e ficha técnica</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Salao_de_Beleza.pdf">Manual da Clínica Integrada</a></article>
+  <article class="bs-cartao seg" style="--s:#b08a4e"><h3>Barbearia</h3><ul><li>Preço e tempo por barbeiro e combos de corte e barba</li><li>Encaixe sem hora marcada e aviso na recepção</li><li>Visual próprio em grafite e latão</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Barbearia.pdf">Manual de Barbearia</a></article>
+  <article class="bs-cartao seg" style="--s:#59a6dc"><h3>Odontologia</h3><ul><li>Odontograma com faces e histórico</li><li>Periodontal, exames e orçamento por dente</li><li>Convênios e rastreio de materiais</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Odontologia.pdf">Manual de Odontologia</a></article>
+  <article class="bs-cartao seg" style="--s:#8f86d8"><h3>Biomedicina <span class="selo-novo">NOVO</span></h3><ul><li>Área própria com 8 abas: visão geral, exames (100 exames em 12 grupos, com leitura do laudo em PDF), peso e GLP-1, bioimpedância, biorressonância, receitas, aplicações e gráficos</li><li>Aplicação com produto do estoque, lote, validade, via, local e lado; lote vencido é recusado</li><li>Mapa estético e prontuário liberados sem número de conselho</li></ul><a href="https://blackflow.app.br/download/Manual_BlackFlow_Biomedicina.pdf">Manual de Biomedicina</a></article>
  </div>
- <p style="margin:22px 0 14px"><b style="font:800 30px Sora,sans-serif;color:var(--txt)">R$ 159,90</b> por mês, por empresa. Teste de 45 dias sem cartão; a assinatura não começa sozinha.</p>
- <div class="eco-actions" style="margin:0"><a class="btn bl" href="https://licitaflowpro.com.br/cadastro.html">Criar conta e testar</a><a class="btn bo" href="https://licitaflowpro.com.br/entrar.html">Já tenho conta</a><a class="btn bo" href="https://licitaflowpro.com.br/">Site do LicitaFlow Pro</a></div>
+ <p class="bs-nota">O sistema organiza e guarda. Ele não faz diagnóstico, não indica dose e não promete resultado: as decisões clínicas são sempre da profissional.</p>
+</section>
+
+<!-- ============================== PLANOS ============================== -->
+<section class="bs-cerca sec" id="planos">
+ <p class="bs-olho">Planos do BlackFlow</p>
+ <h2 class="bs-h2">Comece grátis. Sem cartão de crédito.</h2>
+ <div class="precos">
+  <div class="bs-cartao preco"><span class="bs-olho">Só agenda</span><b>R$ 29,90<small style="font-size:1rem;font-weight:600;color:var(--bs-tinta-fraca)"> por mês</small></b><p>Horários por profissional, cadastro de clientes, serviços e preços, confirmação pelo WhatsApp e agendamento online. Para manicure, pedicure, barbearia, estúdio de unhas, cílios, massagem e todo profissional de hora marcada. Não inclui financeiro, estoque, comanda nem relatórios.</p><div class="acoes"><a class="bs-bt forte" href="https://blackflow.app.br">Testar 7 dias grátis</a></div></div>
+  <div class="bs-cartao preco"><span class="bs-olho">Completo</span><b>R$ 79,90<small style="font-size:1rem;font-weight:600;color:var(--bs-tinta-fraca)"> por mês</small></b><p>Agenda, financeiro com parcelas e recibo, pacotes, crédito do cliente, comanda, caixa do dia, estoque, comissões, relatórios, perfis de acesso e os módulos da sua especialidade. Alguns segmentos têm planos próprios.</p><div class="acoes"><a class="bs-bt forte" href="https://blackflow.app.br">Testar 7 dias grátis</a></div></div>
+ </div>
+ <p class="bs-nota">O teste vale nos dois planos. Precisa de mais tempo? Peça dentro do sistema. Trocar de plano não apaga nada do que já foi lançado.</p>
+</section>
+
+<!-- ============================== CONNECT ============================== -->
+<section class="bs-cerca sec" id="connect">
+ <div class="bs-cartao" style="padding:34px">
+  <p class="bs-olho">BlackFlow Connect</p>
+  <h2 class="bs-h2">O cuidado certo, mais perto de você.</h2>
+  <p class="bs-texto">Uma vitrine pública dos estabelecimentos que usam o BlackFlow. Quem procura escolhe a cidade e o serviço e consulta os horários de cada lugar. A agenda é administrada por cada clínica, e novos estabelecimentos aparecem à medida que aderem.</p>
+  <ol class="passos">
+   <li><span class="bs-numero">1</span><h3>Escolha a cidade</h3><p>Todas as cidades de Santa Catarina, começando pela região de Jaraguá do Sul.</p></li>
+   <li><span class="bs-numero">2</span><h3>Escolha o serviço</h3><p>Podologia, estética, beleza, barbearia, odontologia ou biomedicina.</p></li>
+   <li><span class="bs-numero">3</span><h3>Veja os horários</h3><p>Quando o estabelecimento tem agenda online, aparece o botão Ver horários.</p></li>
+   <li><span class="bs-numero">4</span><h3>Agende com a clínica</h3><p>O pedido vai direto para a agenda do BlackFlow daquele lugar.</p></li>
+  </ol>
+  <div class="acoes" style="margin-top:24px"><a class="bs-bt forte" href="https://theigor12.github.io/blackflow-connect/" target="_blank" rel="noopener">Abrir o BlackFlow Connect</a><a class="bs-bt" href="https://blackflow.app.br">Quero aparecer no Connect</a></div>
+ </div>
+</section>
+
+<!-- ============================== LICITAFLOW ============================== -->
+<section class="bs-cerca sec" id="licitaflow">
+ <div class="bs-cartao" style="padding:34px;border-color:#3c4a2a;background:linear-gradient(165deg,#10150e,#141a2e)">
+  <p class="bs-olho" style="color:#c7f477">LicitaFlow Pro</p>
+  <h2 class="bs-h2">Encontre a licitação que a sua empresa pode disputar.</h2>
+  <p class="bs-texto">O LicitaFlow Pro reúne licitações publicadas no Portal Nacional de Contratações Públicas (PNCP) e mostra as que ainda têm prazo aberto, das que vencem primeiro às mais distantes.</p>
+  <div class="faixa-num"><div><b>27 mil+</b><span>licitações com prazo aberto (18/12/2026)</span></div><div><b>Todo o Brasil</b><span>fonte oficial: PNCP</span></div><div><b>Várias vezes ao dia</b><span>busca por publicações novas</span></div></div>
+  <ol class="passos">
+   <li><span class="bs-numero" style="background:#c7f477;color:#12200a">1</span><h3>Cadastre a empresa</h3><p>CNPJ ativo e um e-mail. Você entra por um link, sem senha.</p></li>
+   <li><span class="bs-numero" style="background:#c7f477;color:#12200a">2</span><h3>Pesquise</h3><p>Por objeto, órgão ou município, filtrando por estado e modalidade.</p></li>
+   <li><span class="bs-numero" style="background:#c7f477;color:#12200a">3</span><h3>Confira na fonte</h3><p>Abra a publicação oficial para ler edital, prazos e retificações.</p></li>
+   <li><span class="bs-numero" style="background:#c7f477;color:#12200a">4</span><h3>Dispute no portal</h3><p>A proposta e os lances são enviados por você, no portal do certame.</p></li>
+  </ol>
+  <div class="bs-grade dois" style="margin-top:26px">
+   <div class="bs-cartao"><h3>Disponível hoje</h3><ul class="bs-lista"><li><span class="sim">✓</span>Licitações com prazo aberto: pregão, concorrência, dispensa, leilão, concurso e credenciamento</li><li><span class="sim">✓</span>Filtro por estado e modalidade e pesquisa por objeto, órgão ou município</li><li><span class="sim">✓</span>Link para a publicação oficial</li><li><span class="sim">✓</span>Avisos na tela por perfil de busca</li><li><span class="sim">✓</span>Acesso por link no e-mail, sem limite de usuários por empresa</li></ul></div>
+   <div class="bs-cartao"><h3>Em preparação</h3><ul class="bs-lista"><li><span class="nao">•</span>Preço de referência por itens já homologados, dos últimos 24 meses no máximo</li><li><span class="nao">•</span>Leitura automática do edital</li><li><span class="nao">•</span>Estratégia de disputa</li><li><span class="nao">•</span>Envio automático de lances (ainda não funciona)</li></ul></div>
+  </div>
+  <h3 style="margin:30px 0 6px">Perguntas frequentes</h3>
+  <div class="faq">
+   <details><summary>O LicitaFlow Pro dá lances por mim?</summary><p>Não. Hoje a proposta e os lances são enviados por você, no portal do certame. No Compras.gov.br, a IN SEGES/ME nº 73/2022 permite registrar o valor mínimo que você aceita, e o próprio sistema do governo dá os lances até esse limite.</p></details>
+   <details><summary>Preciso de CNPJ?</summary><p>Sim, e ativo na Receita Federal. Empresa inapta, suspensa ou baixada não consegue contratar com o poder público, e por isso o cadastro não aceita.</p></details>
+   <details><summary>O teste vira cobrança sozinho?</summary><p>Não. São 45 dias de teste sem cartão. A assinatura só começa se você contratar.</p></details>
+   <details><summary>Posso cancelar?</summary><p>Sim, pela própria ferramenta. Há também o direito de arrependimento de 7 dias, com devolução integral.</p></details>
+   <details><summary>Assinar garante que vou vencer?</summary><p>Não. O sistema ajuda a encontrar e organizar oportunidades. Habilitação, preço e resultado dependem da empresa e das regras do edital. Confirme sempre prazos e retificações na publicação oficial.</p></details>
+  </div>
+  <p style="margin:24px 0 14px"><b style="font-size:1.9rem">R$ 159,90</b> <span style="color:var(--bs-tinta-fraca)">por mês, por empresa. Teste de 45 dias sem cartão.</span></p>
+  <div class="acoes"><a class="bs-bt forte" style="background:#c7f477;color:#12200a;box-shadow:none" href="https://licitaflowpro.com.br/cadastro">Criar conta e testar</a><a class="bs-bt" href="https://licitaflowpro.com.br/entrar">Já tenho conta</a><a class="bs-bt" href="https://licitaflowpro.com.br/">Site do LicitaFlow Pro</a></div>
+ </div>
+</section>
+
+<!-- ============================== ROBO ============================== -->
+<section class="bs-cerca sec" id="robo">
+ <p class="bs-olho">Robô de Transferência <span class="selo-novo">NOVO</span></p>
+ <h2 class="bs-h2">Trocar de sistema sem redigitar nada.</h2>
+ <p class="bs-texto">Quem já usa outro sistema, como Clinicorp ou Uniclínica, não precisa recomeçar do zero. O robô lê o que você já tem e monta a planilha de importação do BlackFlow, pronta para conferir e subir. Funciona no Windows e no Mac, direto no navegador, e os dados não saem do seu computador.</p>
+ <div class="recursos">
+  <article class="bs-cartao"><span class="bs-olho">Planilhas</span><h3>Excel e CSV</h3><p>Reconhece as colunas sozinho (nome, CPF, telefone, valor, vencimento...) e deixa você corrigir antes de gerar. Já conhece as exportações do Clinicorp.</p></article>
+  <article class="bs-cartao"><span class="bs-olho">Relatórios</span><h3>PDF</h3><p>Tira as linhas de relatórios de pacientes, financeiro e agenda, ou uma ficha por página.</p></article>
+  <article class="bs-cartao"><span class="bs-olho">Papel</span><h3>Foto de ficha</h3><p>Lê fotos de fichas, cadernos e telas, em português, e mostra o que encontrou para você conferir. Leitura de foto pode errar: a conferência é obrigatória.</p></article>
+  <article class="bs-cartao"><span class="bs-olho">Imagens</span><h3>Fotos dos pacientes</h3><p>Organiza as fotos clínicas em uma pasta por paciente, com índice, para guardar no BlackFlow.</p></article>
+  <article class="bs-cartao"><span class="bs-olho">Especialidades</span><h3>As 6 do BlackFlow</h3><p>Podologia, Estética, Clínica Integrada, Barbearia, Odontologia e Biomedicina, com perguntas de anamnese sugeridas para cada uma.</p></article>
+  <article class="bs-cartao"><span class="bs-olho">Cuidado</span><h3>Sem duplicar</h3><p>Une pacientes repetidos pelo CPF, valida o CPF, acerta datas e valores e mostra um relatório do que encontrou.</p></article>
+ </div>
+ <div class="acoes" style="margin-top:22px"><a class="bs-bt forte" href="/robo/">Abrir o Robô de Transferência</a><a class="bs-bt" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Quero%20ajuda%20para%20trazer%20meus%20dados%20para%20o%20BlackFlow." target="_blank" rel="noopener">Quero ajuda com a migração</a></div>
+</section>
+
+<!-- ============================== BLACKPAY ============================== -->
+<section class="bs-cerca sec" id="blackpay">
+ <p class="bs-olho" style="color:var(--bs-ambar)">BlackPay · em preparação</p>
+ <h2 class="bs-h2">Pagamentos pensados para trabalhar com o BlackFlow.</h2>
+ <div class="bs-grade dois" style="margin-top:22px">
+  <div class="bs-cartao"><h3>Demonstração com 9 módulos</h3><ul class="bs-lista"><li><span class="sim">✓</span>Visão geral, contas e saldos fictícios</li><li><span class="sim">✓</span>Pix, cobranças e transferências simuladas</li><li><span class="sim">✓</span>Maquininhas, extrato e conciliação de teste</li><li><span class="sim">✓</span>Risco, segurança e auditoria de eventos</li></ul><div class="acoes" style="margin-top:18px"><a class="bs-bt" href="https://blackflow.app.br/blackpay/">Explorar a demonstração</a></div></div>
+  <div class="bs-cartao"><h3>Como será</h3><p>Recebimento em conta BlackPay, Pix e maquininhas integradas, com conciliação automática no BlackFlow. As taxas de débito e crédito serão negociadas com o adquirente.</p><div class="aviso-ambar">Sem parceiro financeiro contratado, o BlackPay não abre contas reais, não emite maquininhas e não transfere dinheiro. É uma simulação.</div></div>
+ </div>
+</section>
+
+<!-- ============================== FUNDADOR / SUPORTE ============================== -->
+<section class="bs-cerca sec" id="fundador"><div class="bs-cartao fundador"><div class="inicial">IM</div><div><p class="bs-olho">Fundador e CEO</p><h2 class="bs-h2" style="font-size:1.7rem;margin:6px 0 10px">Igor Vinicius Penha Martínez</h2><p style="margin:0;color:var(--bs-tinta-fraca)">A BlackSolutions nasceu dentro de uma clínica de podologia em Jaraguá do Sul e da rotina de quem estuda e trabalha com o Direito. O BlackFlow foi criado para resolver dificuldades reais da gestão clínica; o LicitaFlow Pro atende empresas que vendem ao poder público. Cada sistema é desenvolvido e mantido de perto, com atendimento direto de quem os criou.</p></div></div></section>
+
+<section class="bs-cerca sec" id="suporte"><div class="bs-cartao suporte" style="padding:34px">
+ <div><p class="bs-olho">Vendas, suporte e dúvidas</p><h2 class="bs-h2" style="font-size:1.8rem">Fale direto com quem fez os sistemas.</h2><p style="color:var(--bs-tinta-fraca)">Chame no WhatsApp para contratar, tirar dúvidas, pedir uma demonstração ou ajuda para trazer seus dados. Prefere escrever? Use o e-mail.</p>
+  <a class="mail" href="mailto:contato@blacksolutions.net.br"><b>contato@blacksolutions.net.br</b> · assuntos gerais</a>
+  <a class="mail" href="mailto:vendas@blacksolutions.net.br"><b>vendas@blacksolutions.net.br</b> · contratar e orçamentos</a>
+  <a class="mail" href="mailto:suporte@blacksolutions.net.br"><b>suporte@blacksolutions.net.br</b> · ajuda com os sistemas</a></div>
+ <div class="tati"><img src="/img/tati-rosto.webp" alt="Tati, atendimento BlackSolutions" width="420" height="420"><div style="font-weight:800;font-size:1.1rem">Tati</div><div style="color:var(--bs-tinta-fraca);font-size:.9rem">atendimento BlackSolutions</div><div class="num">(47) 98843-2859</div><a class="bs-bt zap" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20BlackSolutions." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
 </div></section>
-
-<div class="w" id="produtos">
- <div class="painel on" id="pbf">
-  <div class="intro"><h2>BlackFlow por dentro<span data-bf-versao></span></h2><p>Veja a experiência do BlackFlow no computador e no celular. Os módulos disponíveis variam conforme o segmento, o plano contratado, as permissões profissionais e as integrações habilitadas. Nota fiscal e receitas exigem configuração e validação específica; não prometemos emissão automática onde a integração ainda não foi autorizada.</p>
-   <a class="btn bv" href="https://blackflow.app.br">Abrir o BlackFlow</a> <a class="btn bo" href="https://blackflow.app.br">Criar conta para teste de 7 dias</a></div>
-  <div class="vid">
-   <video controls preload="metadata" poster="https://blackflow.app.br/img/blackflow-ecossistema-capa.jpg" playsinline aria-label="Conheça a plataforma BlackFlow e a evolução do ecossistema">
-    <source src="https://blackflow.app.br/download/BlackFlow_ecossistema_2026_narrado.mp4" type="video/mp4">
-    O seu navegador não reproduz este vídeo. <a href="https://blackflow.app.br/download/BlackFlow_ecossistema_2026_narrado.mp4">Acesse o vídeo</a> para assistir.
-   </video>
-   <p class="leg">Apresentação gravada em uma versão anterior. A interface e os módulos podem diferir da versão atual. O BlackPay mostrado é demonstrativo. <a href="https://blackflow.app.br/download/BlackFlow_ecossistema_2026_narrado.mp4" download style="color:#8fb8ff;font-weight:700">Baixar o vídeo</a>.</p>
-  </div>
-  <div class="grade" id="gbf"></div>
-  <div class="duo precos">
-   <div class="preco"><span style="color:var(--mut);font-weight:700">Só agenda</span><b>R$ 29,90 por mês</b><p>Para quem quer apenas a agenda: horários por profissional, cadastro de clientes, serviços e preços, confirmação pelo WhatsApp e agendamento online. Pensado para manicure, pedicure, barbearia, estúdio de unhas, cílios, massagem e qualquer profissional que trabalhe com hora marcada. Não inclui financeiro, estoque, comanda ou relatórios. Consulte a disponibilidade do plano para o seu segmento no BlackFlow.</p><div class="pbt"><a class="btn bv" href="https://blackflow.app.br">Experimente por 7 dias gratuitamente</a> <a class="btn bo" href="/manual/" target="_blank" rel="noopener">Manual atualizado</a></div></div>
-   <div class="preco"><span style="color:var(--mut);font-weight:700">Completo</span><b>R$ 79,90 por mês</b><p>Tudo o que o seu negócio usa: agenda, financeiro com parcelas, baixa manual e recibo, pacotes pagos aos poucos, crédito do cliente, comanda, caixa do dia, estoque com conferência de saldo, comissões, relatórios e os módulos liberados para o seu segmento. Alguns segmentos têm planos próprios. Tem ainda perfis de acesso, para a recepção e o estoque trabalharem sem enxergar o financeiro.</p><div class="pbt"><a class="btn bv" href="https://blackflow.app.br">Experimente por 7 dias gratuitamente</a> <a class="btn bo" href="/manual/" target="_blank">Manual atualizado</a></div></div>
-  </div>
-  <p style="text-align:center;color:var(--mut);margin:14px 0 0">Teste grátis por 7 dias nos dois planos, sem cartão de crédito. Precisando de mais tempo, é só pedir dentro do próprio sistema. Para mudar de plano, basta escolher na tela de assinatura, sem perder nada do que já foi lançado.</p>
- </div>
-
-</div>
-
-<section id="recursos" class="eco-section" aria-label="Módulos do BlackFlow">
- <div class="eco-head"><span class="eye">Um ecossistema de gestão</span><h2>O BlackFlow acompanha a clínica de ponta a ponta.</h2><p>Funcionalidades reunidas por área, com dados ligados ao cadastro de pacientes e às permissões do estabelecimento. Alguns recursos dependem de plano, segmento e configuração.</p></div>
- <div class="eco-grid">
-  <article class="eco-card"><span class="eco-tag">ATENDIMENTO</span><h3>Agenda, profissionais e pacientes</h3><ul><li>Agenda diária, semanal e por profissional</li><li>Cadastro central de paciente, CPF e contatos</li><li>Procedimentos, preços, pacotes e serviços</li><li>Orçamentos personalizados com preços do cadastro e PDF</li><li>Confirmações e mensagens para WhatsApp</li><li>Agendamento online e alertas de retorno</li></ul></article>
-  <article class="eco-card"><span class="eco-tag">PRONTUÁRIO</span><h3>Saúde e documentação</h3><ul><li>Anamnese e histórico clínico</li><li>Prontuário, evolução e fotos vinculadas</li><li>Receituário com preenchimento por paciente, fórmulas manipuladas e não manipuladas (rascunho)</li><li>Modelos próprios de papel timbrado em PDF ou imagem</li><li>Termos, contratos, fichas e documentos</li><li>Acesso profissional e assinatura/revisão quando aplicável</li></ul></article>
-  <article class="eco-card"><span class="eco-tag">FINANCEIRO</span><h3>Recebimentos e controle</h3><ul><li>Entradas, saídas, contas a pagar e receber</li><li>Pix da própria clínica com QR Code</li><li>Comandas, caixa, parcelas e recibos</li><li>Estoque, vouchers e indicações</li><li>Relatórios, gráficos e conferência financeira</li></ul></article>
-  <article class="eco-card"><span class="eco-tag pending">CONFIGURAÇÃO ESPECÍFICA</span><h3>NFS-e e cadastro fiscal</h3><p>Cadastro de CNPJ, dados do tomador e referência de serviços, com preparação de rascunhos fiscais. A emissão e autorização de NFS-e dependem de credenciamento, município, regras aplicáveis e integração oficial.</p></article>
-  <article class="eco-card"><span class="eco-tag">CONEXÃO ENTRE MÓDULOS</span><h3>Menos digitação repetida</h3><p>Pacientes e procedimentos podem ser reutilizados nos agendamentos, anamnese, financeiro e documentos. Há conferência de vínculos em Configurações → Sistema. Nem toda integração externa possui sincronização em tempo real garantida.</p></article>
- </div>
- <div class="eco-actions"><a class="btn bv" href="https://blackflow.app.br/app/">Testar BlackFlow</a><a class="btn bo" href="/manual/">Consultar manual completo</a><a class="btn bo" href="https://blackflow.app.br/download/Manual_BlackFlow.pdf" target="_blank" rel="noopener">Baixar PDF atualizado</a></div>
-</section>
-<section id="segmentos" class="eco-section" aria-labelledby="titulo-segmentos">
- <div class="eco-head"><span class="eye">Por segmento</span><h2 id="titulo-segmentos">Encontre o seu segmento</h2><p>Recursos, permissões e documentos variam conforme o segmento e a habilitação do estabelecimento.</p></div>
- <div class="eco-grid">
-<article class="eco-card"><h3>Podologia</h3><p>Prontuário, anamnese, controle de sessões, evolução e retorno.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Podologia.pdf">Manual de Podologia</a></article>
-<article class="eco-card"><h3>Estética</h3><p>Pacotes de sessões, avaliação corporal e facial, fotos de antes e depois, termos, produtos por lote, protocolos e equipamentos.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Estetica.pdf">Manual de Estética</a></article>
-<article class="eco-card"><h3>Salão de beleza</h3><p>Atendimento com vários serviços e profissionais, comanda, caixa do dia, comissões, salão-parceiro, estoque, pacotes, fidelidade e ficha técnica.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Salao_de_Beleza.pdf">Manual de Salão de beleza</a></article>
-<article class="eco-card"><h3>Barbearia</h3><p>Preço e tempo por barbeiro, combos de corte e barba, encaixe sem hora marcada, aviso de cliente na recepção, retorno por serviço e agendamento pelo celular do cliente.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Barbearia.pdf">Manual de Barbearia</a></article>
-<article class="eco-card"><h3>Odontologia</h3><p>Prontuários, odontogramas, exames, convênios e rastreabilidade de materiais.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Odontologia.pdf">Manual de Odontologia</a></article>
-<article class="eco-card"><h3>Biomedicina</h3><p>Biomedicina Estética: procedimentos, prontuários, imagens e controle de produtos.</p><a href="https://blackflow.app.br/download/Manual_BlackFlow_Biomedicina.pdf">Manual de Biomedicina</a></article>
- </div>
-</section>
-<section id="blackpay" class="eco-section" aria-label="BlackPay">
- <div class="eco-head"><span class="eye">Próxima evolução · BlackSolutions</span><h2>BlackPay: pagamentos pensados para trabalhar com o BlackFlow.</h2><p>Uma futura plataforma integrada para cobranças, contas e maquininhas. A experiência demonstrativa já pode ser explorada; dinheiro real ainda não circula pelo BlackPay.</p></div>
- <div class="eco-grid">
-  <article class="eco-card large"><span class="eco-tag pending">SIMULAÇÃO INTERATIVA · NÃO É BANCO</span><h3>Conheça os 9 módulos do BlackPay</h3>
-   <ul><li>Visão geral de operações e saldos fictícios</li><li>Contas e saldos de demonstração</li><li>Pix e cobranças simuladas</li><li>Transferências e retiradas fictícias</li><li>Maquininhas e vendas simuladas</li><li>Extrato e partidas dobradas de teste</li><li>Conciliação</li><li>Risco e segurança</li><li>Auditoria de eventos</li></ul>
-   <div class="eco-actions"><a class="btn bv" href="https://blackflow.app.br/app/">Abrir no BlackFlow → BlackPay</a><a class="btn bo" href="https://blackflow.app.br/blackpay/">Explorar simulador independente</a></div>
-  </article>
-  <article class="eco-card"><span class="eco-tag pending">INTEGRAÇÕES PENDENTES</span><h3>Como será o serviço financeiro</h3>
-   <p>O objetivo é oferecer opção de recebimento via conta BlackPay, envio de Pix e maquininhas integradas, com conciliação automática no BlackFlow.</p>
-   <p><b>Tarifa própria de Pix planejada: R$ 0.</b> A viabilidade dependerá de contratos e custos bancários. As taxas de débito e crédito serão negociadas com o adquirente.</p>
-   <div class="eco-disclaimer">Sem parceiro financeiro contratado, o BlackPay não abre contas reais, não emite maquininhas e não transfere recursos. Não há agência nem ISPB atribuídos à BlackSolutions.</div>
-  </article>
- </div>
-</section>
-<section class="w fund" id="fundador"><div class="fundbox"><div class="fundini">VM</div><div><div class="fundtag">Fundador e CEO</div><h2>Igor Vinicius Penha Martínez</h2><p>A BlackSolutions nasceu dentro de uma clínica de podologia em Jaraguá do Sul e da rotina de quem estuda e trabalha com o Direito. O BlackFlow foi criado para resolver dificuldades reais da gestão clínica. O LicitaFlow Pro atende empresas que vendem ao poder público, e o BlackPay, uma expansão planejada, está em fase demonstrativa. Cada sistema é desenvolvido e mantido de perto, com atendimento direto de quem os criou.</p></div></div></section>
-<section class="w sup" id="suporte"><div class="supbox"><div><h2>Vendas, suporte e dúvidas</h2><p>Atendimento direto com quem desenvolveu os sistemas. Chame no WhatsApp para contratar, tirar dúvidas, pedir uma demonstração ou ajuda com a instalação. Prefere escrever? Use o e-mail, que também chega direto.</p>
-  <div style="margin-top:14px;display:flex;flex-direction:column;gap:4px;font-size:15px">
-   <a href="mailto:contato@blacksolutions.net.br" style="color:#cfe9dc;text-decoration:none"><b>contato@blacksolutions.net.br</b> · assuntos gerais</a>
-   <a href="mailto:vendas@blacksolutions.net.br" style="color:#cfe9dc;text-decoration:none"><b>vendas@blacksolutions.net.br</b> · contratar e orçamentos</a>
-   <a href="mailto:suporte@blacksolutions.net.br" style="color:#cfe9dc;text-decoration:none"><b>suporte@blacksolutions.net.br</b> · ajuda com os sistemas</a>
-  </div></div>
- <div style="text-align:center"><img src="/img/tati-rosto.webp" alt="Tati, atendimento BlackSolutions" width="420" height="420" style="width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 3px rgba(37,211,102,.35);margin-bottom:10px"><div style="font-weight:800;font-size:18px">Tati</div><div style="color:#cfe9dc;font-size:13px;margin-bottom:10px">atendimento BlackFlow</div><div style="color:#cfe9dc">WhatsApp</div><div class="num">(47) 98843-2859</div><a class="btn bw" href="https://wa.me/5547988432859?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20BlackSolutions." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-  <div style="margin-top:12px"><a class="btn bo" href="mailto:contato@blacksolutions.net.br">Mandar e-mail</a></div></div></div></section>
 </main>
-<footer><div class="w">© BlackSolutions · Fundador: Igor Vinicius Penha Martínez · Jaraguá do Sul, Santa Catarina · <a href="https://blackflow.app.br">blackflow.app.br</a> · <a href="https://licitaflowpro.com.br">licitaflowpro.com.br</a> · WhatsApp (47) 98843-2859 · <a href="mailto:contato@blacksolutions.net.br">contato@blacksolutions.net.br</a> · <a href="termos/">Termos de Uso</a> · <a href="privacidade/">Política de Privacidade</a></div></footer>
-<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img alt=""></div>
-<a class="wa" href="https://wa.me/5547988432859" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#052b14"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
+
+<footer class="bs-rodape"><div class="bs-cerca">© BlackSolutions · Fundador: Igor Vinicius Penha Martínez · Jaraguá do Sul, Santa Catarina
+ <nav aria-label="Links"><a href="https://blackflow.app.br">blackflow.app.br</a><a href="https://theigor12.github.io/blackflow-connect/">BlackFlow Connect</a><a href="https://licitaflowpro.com.br">licitaflowpro.com.br</a><a href="/robo/">Robô de Transferência</a><a href="/manual/">Manual</a><a href="termos/">Termos de Uso</a><a href="privacidade/">Política de Privacidade</a><a href="mailto:contato@blacksolutions.net.br">contato@blacksolutions.net.br</a></nav></div></footer>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="Tela ampliada"><img alt=""></div>
+<a class="wa" href="https://wa.me/5547988432859" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#04260f" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg></a>
 <script>
-const BF=[
- ['bf_inicio','Tela inicial','Atalhos para tudo o que a clínica usa no dia: agenda, pacientes, financeiro, profissionais, relatórios, dashboard e importação de dados.'],
- ['bf_agenda','Agenda da semana','Cada horário aparece com a cor da situação: amarelo agendado, verde confirmado, turquesa paciente novo, cinza atendido e vermelho falta. Também dá para ver por dia ou por profissional.'],
- ['bf_celular','Agenda no celular','No celular a agenda vira uma lista simples do dia, com horário, paciente e situação. O botão Trocar dia leva para qualquer outra data.','cel'],
- ['bf_atendimento','Janela do atendimento','Um toque no paciente abre a situação (confirmado, atendido, faltou ou desmarcou) e o valor do atendimento, com procedimentos adicionais. Ao marcar Atendido, o total vai direto para o financeiro.'],
- ['bf_confirmacao','Confirmação e Alertas','Todos os pacientes do dia seguinte com a mensagem de confirmação pronta para o WhatsApp. Às 10h o sistema abre a fila sozinho. Também lista aniversariantes e quem precisa de retorno.'],
- ['bf_pacientes','Pacientes','Cadastro completo, busca por nome, CPF ou celular, e o link direto para o WhatsApp de cada paciente.'],
- ['bf_ficha','Ficha do paciente','Resumo do paciente: próximo agendamento, situação financeira, orçamentos em aberto e anamnese, tudo em uma tela.'],
- ['bf_anamnese','Anamnese','Questionário de saúde respondido pelo paciente, guardado na ficha e com fotos ligadas a cada registro.'],
- ['bf_evolucao','Evolução clínica','O que foi feito em cada atendimento, com data, profissional e fotos de antes e depois.'],
- ['bf_financeiro','Financeiro','Conta corrente, fluxo de caixa, contas a pagar e a receber, inadimplência e um resumo pronto para o Imposto de Renda.'],
- ['bf_receber','Contas a receber','Parcelas em aberto, vencidas e pagas, com o botão Baixar para registrar o pagamento e o botão Pix para cobrar.'],
- ['bf_pix','Cobrança por Pix','O sistema gera o QR Code e o código copia e cola com o valor certo da parcela, prontos para mandar pelo WhatsApp. O dinheiro cai direto na conta da clínica.'],
- ['bf_dashboard','Dashboard Analítico','Faturamento, recebimentos, faltas, desmarcações, primeiras consultas e ticket médio em gráficos, mês a mês.'],
- ['bf_relatorios','Relatórios','Mais de 20 relatórios prontos, como aniversariantes, inadimplência, procedimentos realizados e recebimentos por profissional, com impressão e exportação para Excel.'],
- ['bf_vouchers','Controle de Voucher','Vale-presente com saldo e cupom de desconto, cada um com código, validade e histórico de uso. Ótimo para Dia das Mães e Natal.'],
- ['bf_indicacoes','Controle de Indicação','Quem indicou quem, quantos já vieram e quais recompensas ainda faltam entregar a quem indicou.'],
- ['bf_importar','Importar dados','Traz pacientes, agenda, financeiro, orçamentos, anamneses e até as fotos de outro sistema, com as planilhas exportadas de lá.']];
-function monta(id,L){document.getElementById(id).innerHTML=L.map((t,i)=>`<div class="tela ${t[3]||''}"><div class="img" onclick="z('img/telas/${t[0]}.webp')"><img src="img/telas/${t[0]}.webp" alt="${t[1]}" width="${t[0]==='bf_celular'?1170:1440}" height="${t[0]==='bf_celular'?1992:900}" loading="lazy" decoding="async"></div><div class="tx"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('')}
-monta('gbf',BF);
-function aba(){}
-function z(src){const e=document.getElementById('zoom');e.querySelector('img').src=src;e.classList.add('on')}
-if(location.hash==='#outros-produtos')location.hash='licitaflow';
+const TELAS=[
+ ['bf_inicio','Tela inicial','Atalhos para agenda, pacientes, financeiro, relatórios e importação.'],
+ ['bf_agenda','Agenda da semana','Cores por situação: agendado, confirmado, paciente novo, atendido e falta.'],
+ ['bf_atendimento','Janela do atendimento','Situação e valor do atendimento; ao marcar Atendido, o total vai para o financeiro.'],
+ ['bf_confirmacao','Confirmação e alertas','Pacientes do dia seguinte com a mensagem pronta para o WhatsApp.'],
+ ['bf_ficha','Ficha do paciente','Próximo horário, situação financeira, orçamentos e anamnese numa tela.'],
+ ['bf_financeiro','Financeiro','Fluxo de caixa, contas a pagar e a receber e inadimplência.'],
+ ['bf_pacientes','Pacientes','Busca por nome, CPF ou celular e link direto para o WhatsApp.'],
+ ['bf_anamnese','Anamnese','Questionário de saúde guardado na ficha, com fotos ligadas.'],
+ ['bf_evolucao','Evolução clínica','O que foi feito em cada atendimento, com fotos de antes e depois.'],
+ ['bf_receber','Contas a receber','Parcelas em aberto, vencidas e pagas, com baixa e cobrança por Pix.'],
+ ['bf_pix','Cobrança por Pix','QR Code e copia e cola com o valor certo da parcela.'],
+ ['bf_dashboard','Dashboard','Faturamento, faltas, primeiras consultas e ticket médio, mês a mês.'],
+ ['bf_relatorios','Relatórios','Mais de 20 relatórios prontos, com impressão e Excel.'],
+ ['bf_vouchers','Vouchers','Vale-presente e cupom, com código, validade e histórico.'],
+ ['bf_indicacoes','Indicações','Quem indicou quem e as recompensas que faltam entregar.'],
+ ['bf_importar','Importar dados','Pacientes, agenda, financeiro, orçamentos, anamneses e fotos de outro sistema.']];
+const card=t=>`<div class="tela"><button type="button" data-z="img/telas/${t[0]}.webp" aria-label="Ampliar ${t[1]}"><img src="img/telas/${t[0]}.webp" alt="${t[1]}" width="1440" height="900" loading="lazy" decoding="async"></button><div class="tx"><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`;
+document.getElementById('telas1').innerHTML=TELAS.slice(0,6).map(card).join('');
+document.getElementById('telas2').innerHTML=TELAS.slice(6).map(card).join('');
+const zoom=document.getElementById('zoom');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zoom.querySelector('img').src=b.dataset.z;zoom.classList.add('on')}else if(e.target.closest('#zoom'))zoom.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.classList.remove('on')});
+if(location.hash==='#outros-produtos'||location.hash==='#produtos-lf')location.hash='licitaflow';
 </script>
-
-
 </body>
 </html>
