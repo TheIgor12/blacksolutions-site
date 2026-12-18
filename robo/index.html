@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Robô de Transferência BlackFlow</title>
+<meta name="description" content="Transfere os dados da clínica de outro sistema para o BlackFlow. Funciona no navegador, sem enviar nada para a internet.">
+<meta name="theme-color" content="#29216A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><img src="icones/icone.svg" alt="" width="40" height="40"><div><b>Robô de Transferência</b><span>BlackFlow · BlackSolutions</span></div></div>
+  <p class="priv"><span class="cad" aria-hidden="true"></span>Nada sai do seu computador</p>
+</header>
+<div id="banner"></div>
+<nav aria-label="Passos"><ol id="passos" class="passos"></ol></nav>
+<main id="main"></main>
+<footer class="rod">Os arquivos são lidos só neste navegador. Nenhum dado é enviado para a internet.</footer>
+<div id="toasts" aria-live="polite"></div>
+<script src="vendor/sheetjs/xlsx.full.min.js"></script>
+<script src="vendor/jszip/jszip.min.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
+<script src="import-def.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
