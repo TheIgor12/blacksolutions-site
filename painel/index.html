@@ -145,7 +145,7 @@ async function sair(){try{await SB.auth.signOut()}catch(e){}P.sessao=null;P.mest
 
 /* ---------- carregamento por aba ---------- */
 async function carregar(aba,forcar){P.aba=aba;
- const ja={resumo:P.resumo,usuarios:P.usuarios,contas:P.contas,conectados:P.conect,auditoria:P.audit,pagamentos:P.pagtos,identidades:P.ident,cobranca:P.cobranca}[aba];
+ const ja={resumo:P.resumo,usuarios:P.usuarios,contas:P.contas,conectados:P.conect,auditoria:P.audit,pagamentos:P.pagtos,identidades:P.ident,cobranca:P.cobranca,contatos:P.contatos}[aba];
  if(ja!==null&&ja!==undefined&&!forcar){render();return}
  P.carregando=true;render();
  try{
@@ -159,6 +159,7 @@ async function carregar(aba,forcar){P.aba=aba;
   if(aba==='conectados'){const c=await SB.rpc('bs_conectados');P.conect=c.error?{erro:erroSql(c.error)}:(c.data||[])}
   if(aba==='auditoria'){const d=await SB.rpc('bs_auditoria',{p_escritorio:null,p_dias:P.auditDias,p_limite:300});P.audit=d.error?{erro:erroSql(d.error)}:(d.data||[])}
   if(aba==='pagamentos'){const e=await SB.rpc('bs_pagamentos_pendentes');P.pagtos=e.error?{erro:erroSql(e.error)}:(e.data||[])}
+  if(aba==='contatos'){const c=await SB.rpc('bs_contatos_site');P.contatos=c.error?{erro:erroSql(c.error)}:(c.data||[])}
   if(aba==='cobranca'){const c=await SB.rpc('bs_pagamento_situacao');P.cobranca=c.error?{erro:erroSql(c.error)}:(c.data||{})}
   if(aba==='identidades'){const f=await SB.from('bs_identidades').select('*').order('criado_em',{ascending:false}).limit(300);
    P.ident=f.error?{erro:erroSql(f.error)}:(f.data||[])}
@@ -238,7 +239,7 @@ function cabecalho(){const e=(P.sessao&&P.sessao.user&&P.sessao.user.email)||'';
   <a class="brand" href="/">Black<b>Solutions</b></a><span class="chip">PAINEL MESTRE</span>
   <div class="dir"><span class="quem">${esc(e)}</span><button class="btn3" onclick="sair()">Sair</button></div>
  </div></header>`}
-function abas(){const L=[['resumo','Resumo'],['usuarios','Usuários',Array.isArray(P.usuarios)&&P.usuarios.length],['contas','Contas',P.contas&&P.contas.length],['conectados','Conectados',P.conect&&P.conect.filter(x=>x.online).length],
+function abas(){const L=[['resumo','Resumo'],['contatos','Contatos do site',Array.isArray(P.contatos)&&P.contatos.filter(x=>x.situacao==='novo').length],['usuarios','Usuários',Array.isArray(P.usuarios)&&P.usuarios.length],['contas','Contas',P.contas&&P.contas.length],['conectados','Conectados',P.conect&&P.conect.filter(x=>x.online).length],
   ['auditoria','Auditoria'],['pagamentos','Pagamentos',P.pagtos&&P.pagtos.length],['identidades','Documentos',P.ident&&P.ident.length],
   ['cobranca','Cobrança']];
  return `<div class="abas">${L.map(([k,t,q])=>`<button class="aba ${P.aba===k?'on':''}" onclick="carregar('${k}')">${t}${q?`<span class="n">${q}</span>`:''}</button>`).join('')}</div>`}
@@ -436,7 +437,26 @@ function vCobranca(){const C=P.cobranca;
  <p class="sub" style="margin:14px 0 0">A chave nunca volta inteira para esta tela, nem para o aplicativo. Se precisar trocar, grave a nova por cima.</p>
  </div>`}
 /* ---------- Fiscal: a chave do integrador que emite a NFS-e ---------- */
-function vPainel(){const V={resumo:vResumo,usuarios:vUsuarios,contas:vContas,conectados:vConectados,auditoria:vAuditoria,pagamentos:vPagamentos,identidades:vIdentidades,cobranca:vCobranca}[P.aba]||vResumo;
+const PRODUTO_SITE={geral:'Sem produto definido',blackflow:'BlackFlow',licitaflow:'LicitaFlow Pro',connect:'Connect',lexcalc:'Lex Calc'};
+const SITUACAO_SITE={novo:'Novo',respondido:'Respondido',assinou:'Assinou',sem_interesse:'Sem interesse'};
+async function situacaoContato(id,s){const {error}=await SB.rpc('bs_contato_site_situacao',{p_id:id,p_situacao:s});
+ if(error){toast(erroSql(error));return}toast('Situação guardada.');carregar('contatos',true)}
+function vContatos(){const C=P.contatos;
+ if(!C)return '<div class="painel"><p class="sub">Carregando...</p></div>';
+ if(C.erro)return '<div class="painel"><h2>Contatos do site</h2>'+caixaErro(C)+'</div>';
+ const linha=x=>{const mail=String(x.contato).includes('@');
+  const href=mail?'mailto:'+encodeURIComponent(x.contato).replace('%40','@'):'https://wa.me/55'+String(x.contato).replace(/\D/g,'')+'?text='+encodeURIComponent('Olá! Aqui é da BlackSolutions. Recebemos o seu contato pelo site.');
+  const resp=Object.entries(x.respostas||{}).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ');
+  return `<div class="rec"><div class="e"><b>${esc(x.nome)}</b> <span class="selo ${x.situacao==='novo'?'warn':''}">${esc(PRODUTO_SITE[x.produto]||x.produto)}</span>
+   <br><small class="sub">${esc(x.contato)}${x.assunto?' · '+esc(x.assunto):''}</small>${resp?'<br><small class="sub">'+resp+'</small>':''}
+   <br><small class="sub">${quando(x.criado_em)} · veio de ${esc(x.origem||'direto')} · página ${esc(x.pagina||'/')}</small></div>
+   <div class="d"><a class="btn3" style="display:inline-block;text-decoration:none" href="${esc(href)}" target="_blank" rel="noopener">${mail?'Responder por e-mail':'Responder no WhatsApp'}</a>
+   <select class="btn3" style="width:auto;margin-top:8px" aria-label="Situação de ${esc(x.nome)}" onchange="situacaoContato(${n(x.id)},this.value)">${Object.entries(SITUACAO_SITE).map(([k,t])=>`<option value="${k}"${k===x.situacao?' selected':''}>${t}</option>`).join('')}</select></div></div>`};
+ return `<div class="painel"><h2>Contatos do site <span class="selo">${C.length}</span></h2>
+  <p class="sub">Pessoas que deixaram o contato em blacksolutions.net.br. Responda rápido: os novos ficam em cima.</p>
+  ${C.length?C.map(linha).join(''):'<p class="vazio">Nenhum contato ainda.</p>'}
+  <div style="margin-top:14px"><button class="btn3" onclick="carregar('contatos',true)">Atualizar</button></div></div>`}
+function vPainel(){const V={resumo:vResumo,usuarios:vUsuarios,contas:vContas,conectados:vConectados,auditoria:vAuditoria,pagamentos:vPagamentos,identidades:vIdentidades,cobranca:vCobranca,contatos:vContatos}[P.aba]||vResumo;
  return cabecalho()+`<main class="w">${abas()}${V()}</main>`}
 function render(){
  if(!P.sessao){$('#app').innerHTML=vLogin();const f=$(P.email?'#l_senha':'#l_email');if(f)f.focus();return}
